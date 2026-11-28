@@ -12,15 +12,15 @@ brief.addEventListener("submit", (event) => {
     return;
   }
 
-  const note = new Blob(
-    [`Projektnotiz für CM Marketing\n\nThema: ${fields.get("thema")}\n\nZiel:\n${goal}\n`],
-    { type: "text/plain;charset=utf-8" },
-  );
-  const url = URL.createObjectURL(note);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "cm-marketing-projektnotiz.txt";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status.textContent = "Die Projektnotiz ist für den Download bereit.";
+  const recipient = event.submitter || brief.querySelector('button[type="submit"]');
+  const subject = `Projektanfrage: ${fields.get("thema")}`;
+  const body = `Hallo CM Marketing,\n\nich interessiere mich für folgendes Thema: ${fields.get("thema")}.\n\nMein Ziel:\n${goal}`;
+
+  if (recipient.dataset.channel === "email") {
+    window.location.href = `mailto:${recipient.value}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = "Sende den vorbereiteten Entwurf in deiner E-Mail-App ab.";
+  } else {
+    window.location.href = `https://wa.me/${recipient.value}?text=${encodeURIComponent(body)}`;
+    status.textContent = "Sende die vorbereitete Nachricht in WhatsApp ab.";
+  }
 });
