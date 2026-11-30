@@ -109,3 +109,30 @@ textarea { resize: vertical; }
   .footer { flex-wrap: wrap; padding-block: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+[hidden] { display: none !important; }
+:focus-visible {
+  outline: 3px solid #185894;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px #fff;
+}
+nav a, .cookie-trigger { min-height: 2rem; display: inline-flex; align-items: center; }
+.nav-cta { white-space: normal; }
+.hero {
+  background-image: linear-gradient(90deg, #200f10ed, #291414b8 51%, #28131373),
+    linear-gradient(0deg, #17181454, transparent 45%), url('alpen.jpg');
+}
+.legal a, .cookie-notice a, .cookie-trigger { text-decoration: underline; text-underline-offset: .18em; }
+select, textarea { border-color: #746d64; }
+h1, h2, h3, .legal a { overflow-wrap: anywhere; }
+.project > *, .section-intro > *, .service-list article > * { min-width: 0; }
+.worklex-products h2, .cookie-notice h2 {
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.cookie-notice { background: #fffcf6; border-bottom: 1px solid #746d64; padding-block: 1.15rem; }
+.cookie-layout { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.cookie-layout > div { flex: 1 1 28rem; min-width: 0; }
+.cookie-notice p { margin: .4rem 0 0; }
+.cookie-trigger { border: 0; background: transparent; color: inherit; font: inherit; padding: 0; cursor: pointer; }
