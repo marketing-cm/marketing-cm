@@ -1,11 +1,12 @@
 const notice = document.querySelector("#cookie-notice");
 const trigger = document.querySelector(".cookie-trigger");
-const confirm = document.querySelector("#accept-essential");
+const actions = notice.querySelector(".cookie-actions");
 const preferenceKey = "cm-cookie-preference";
 let acknowledged = false;
 
 try {
-  acknowledged = localStorage.getItem(preferenceKey) === "essential";
+  const saved = localStorage.getItem(preferenceKey);
+  acknowledged = saved === "essential" || saved === "all";
 } catch {
   // The current page remains usable when browser storage is unavailable.
 }
@@ -23,14 +24,16 @@ trigger.addEventListener("click", () => {
   document.querySelector("#cookie-title").focus();
 });
 
-confirm.addEventListener("click", () => {
+actions.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-cookie-preference]");
+  if (!button) return;
   try {
-    localStorage.setItem(preferenceKey, "essential");
+    localStorage.setItem(preferenceKey, button.dataset.cookiePreference);
   } catch {
     // The notice can still be dismissed for the current page.
   }
   setNoticeVisible(false);
-  if (document.activeElement === confirm) {
+  if (document.activeElement === button) {
     trigger.focus({ preventScroll: true });
     const bounds = trigger.getBoundingClientRect();
     if (bounds.top < 0 || bounds.bottom > window.innerHeight) {

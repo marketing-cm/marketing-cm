@@ -133,7 +133,7 @@ h1, h2, h3, .legal a { overflow-wrap: anywhere; }
 }
 .cookie-notice { background: #fffcf6; border-bottom: 1px solid #746d64; padding-block: 1.15rem; }
 .cookie-layout { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-.cookie-layout > div { flex: 1 1 28rem; min-width: 0; }
+.cookie-layout > div:first-child { flex: 1 1 28rem; min-width: 0; }
 .cookie-notice p { margin: .4rem 0 0; }
 .cookie-trigger { border: 0; background: transparent; color: inherit; font: inherit; padding: 0; cursor: pointer; }
 
@@ -141,3 +141,5 @@ h1, h2, h3, .legal a { overflow-wrap: anywhere; }
 #datenschutz h3 { margin-top: 1.6rem; }
 #datenschutz h4 { margin: 1.15rem 0 0; }
 .privacy-badge { display: block; max-width: 100%; height: auto; }
+
+.cookie-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
