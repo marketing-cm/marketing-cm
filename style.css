@@ -136,3 +136,8 @@ h1, h2, h3, .legal a { overflow-wrap: anywhere; }
 .cookie-layout > div { flex: 1 1 28rem; min-width: 0; }
 .cookie-notice p { margin: .4rem 0 0; }
 .cookie-trigger { border: 0; background: transparent; color: inherit; font: inherit; padding: 0; cursor: pointer; }
+
+#datenschutz { max-width: 74ch; overflow-wrap: anywhere; }
+#datenschutz h3 { margin-top: 1.6rem; }
+#datenschutz h4 { margin: 1.15rem 0 0; }
+.privacy-badge { display: block; max-width: 100%; height: auto; }
