@@ -1,8 +1,8 @@
 @font-face {
-  font-family: "Jura";
-  src: url("fonts/jura.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("fonts/geist.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {
@@ -17,7 +17,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 "Jura", Arial, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.5 "Geist", Arial, sans-serif; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #3177c1; outline-offset: 4px; }
 .wrap { width: min(100% - 7.5rem, 78rem); margin-inline: auto; }
@@ -30,7 +30,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visi
 .top .brand img { width: clamp(7.5rem, 13vw, 9rem); border-radius: 0; mix-blend-mode: screen; }
 .hero em { color: var(--red-on-dark); }
 nav { display: flex; gap: clamp(1rem, 4vw, 3rem); }
-nav a, .nav-cta, .footer a:last-child { font-size: 1rem; font-weight: 400; }
+nav a, .nav-cta, .footer a:last-child { font-size: 1rem; font-weight: 500; }
 nav a:hover, nav a[aria-current="page"], footer a:hover { color: var(--red-on-dark); }
 .nav-cta { border: 1px solid #ffffff5c; border-radius: 2rem; padding: .65rem 1.15rem; white-space: nowrap; }
 .nav-cta:hover { border-color: var(--red-on-dark); color: var(--red-on-dark); }
@@ -44,7 +44,7 @@ h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; }
 h1 { font-size: clamp(2.65rem, 10vw, 9.4rem); font-weight: 750; letter-spacing: -.087em; line-height: .9; margin: 0 0 1.8rem; }
 h1 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.085em; }
 .hero-copy { max-width: 31rem; font-size: clamp(1rem, 1.5vw, 1.0625rem); margin-bottom: 1.7rem; }
-.button { display: inline-flex; background: var(--bordeaux); color: #fffaf0; border: 0; border-radius: 2rem; padding: .85rem 1.35rem; font: inherit; font-weight: 750; cursor: pointer; }
+.button { display: inline-flex; background: var(--bordeaux); color: #fffaf0; border: 0; border-radius: 2rem; padding: .85rem 1.35rem; font: inherit; font-weight: 500; cursor: pointer; }
 .button:hover { background: var(--bordeaux-hover); }
 .services, .project, .approach { padding-block: clamp(4rem, 8vw, 7rem); }
 .section-intro { display: grid; grid-template-columns: 1.2fr .8fr; gap: 0 2.5rem; align-items: end; margin-bottom: 2.8rem; }
