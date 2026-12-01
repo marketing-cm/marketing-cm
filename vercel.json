@@ -2,15 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "node vercel-build.mjs",
-  "outputDirectory": "public",
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/wartung.html"
-    },
-    {
-      "source": "/:page(index|worklex)(.html)?",
-      "destination": "/wartung.html"
-    }
-  ]
+  "outputDirectory": "public"
 }
