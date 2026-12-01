@@ -35,7 +35,7 @@ nav a:hover, nav a[aria-current="page"], footer a:hover { color: var(--red-on-da
 .nav-cta { border: 1px solid #ffffff5c; border-radius: 2rem; padding: .65rem 1.15rem; white-space: nowrap; }
 .nav-cta:hover { border-color: var(--red-on-dark); color: var(--red-on-dark); }
 .hero { color: #fffaf0; background: linear-gradient(90deg, #200f10ed, #2914149c 51%, #28131328), linear-gradient(0deg, #17181454, transparent 45%), #292d27 url('vizsla-hero.webp') center top / cover no-repeat; border-bottom: .3rem solid var(--bordeaux); }
-.hero-inner { min-height: min(43rem, 87svh); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 4.5rem 5.5rem; }
+.hero-inner { min-height: 56.28vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 4.5rem 5.5rem; }
 .eyebrow { font-weight: 400; font-size: 1.0625rem; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 1.3rem; }
 .location { display: flex; gap: .8rem; align-items: center; }
 .location span { width: 1.4rem; height: 2px; background: var(--red-on-dark); }
@@ -100,8 +100,6 @@ textarea { resize: vertical; }
   .nav { flex-wrap: wrap; padding-block: .65rem 1rem; }
   .nav-cta { padding-inline: .75rem; }
   nav { order: 3; width: 100%; flex-wrap: wrap; gap: .5rem 1rem; }
-  .hero-inner { min-height: 34rem; }
-  .hero { background-position: center, center, 78% top; }
   .section-intro, .approach-grid, .project { grid-template-columns: 1fr; }
   .intro-copy { margin-top: 1.15rem; }
   .service-list article { grid-template-columns: 2rem 1fr; gap: .45rem .65rem; }
@@ -143,3 +141,15 @@ h1, h2, h3, .legal a { overflow-wrap: anywhere; }
 .privacy-badge { display: block; max-width: 100%; height: auto; }
 
 .cookie-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (max-width: 760px) {
+  .hero { background: #200f10; }
+  .hero::before {
+    content: "";
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(0deg, #200f10, transparent 26%),
+      url('vizsla-hero.webp') right top / cover no-repeat;
+  }
+  .hero-inner { min-height: 0; padding-block: 1.5rem 3rem; }
+}
