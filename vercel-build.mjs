@@ -1,7 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const files = [
-  "index.html", "worklex.html", "rechtliches.html", "style.css", "site.js", "cookie-settings.js",
+  "wartung.html", "index.html", "worklex.html", "rechtliches.html", "style.css", "site.js", "cookie-settings.js",
   "alpen.jpg", "vizsla-hero.webp", "glasring-hero.webp", "cm-logo.png", "cm-marketing-social.jpg", "favicon.png",
   "worklex-icon.png", "it-recht-kanzlei.png", "fonts",
 ];
