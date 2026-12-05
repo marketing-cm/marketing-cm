@@ -10,7 +10,3 @@ mkdirSync("public", { recursive: true });
 for (const file of files) {
   cpSync(file, `public/${file}`, { recursive: true });
 }
-
-for (const page of ["index.html", "worklex.html"]) {
-  cpSync("wartung.html", `public/${page}`);
-}
