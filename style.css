@@ -70,6 +70,7 @@ h3 { font-size: clamp(1.15rem, 2.2vw, 1.65rem); line-height: 1.2; letter-spacing
 .worklex-heading .eyebrow { color: #d5b77e; margin-bottom: .7rem; }
 .worklex-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .worklex-products article { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #5d503a; border-radius: .75rem; background: #211e19; }
+.worklex-bookkeeping { grid-column: 1 / -1; }
 .worklex-products p { color: #e0d4bf; margin: .85rem 0 0; }
 .worklex-products .worklex-subtitle { color: #d5b77e; font-weight: 650; }
 .worklex-products ul { color: #e0d4bf; margin: 1rem 0 0; padding-left: 1.3rem; }
