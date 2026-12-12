@@ -1,12 +1,12 @@
 const notice = document.querySelector("#cookie-notice");
 const trigger = document.querySelector(".cookie-trigger");
 const actions = notice.querySelector(".cookie-actions");
-const preferenceKey = "cm-cookie-preference";
-let acknowledged = false;
+const preferenceKey = "cm-cookie-preference-v2";
+let preference;
+let tagStarted = false;
 
 try {
-  const saved = localStorage.getItem(preferenceKey);
-  acknowledged = saved === "essential" || saved === "all";
+  preference = localStorage.getItem(preferenceKey);
 } catch {
   // The current page remains usable when browser storage is unavailable.
 }
@@ -16,8 +16,20 @@ function setNoticeVisible(visible) {
   trigger.setAttribute("aria-expanded", String(visible));
 }
 
+function startGoogleTagManager() {
+  if (tagStarted) return;
+  tagStarted = true;
+  const dataLayer = window.dataLayer ||= [];
+  dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-P3NGM73L";
+  document.head.append(script);
+}
+
 trigger.hidden = false;
-setNoticeVisible(!acknowledged);
+setNoticeVisible(preference !== "essential" && preference !== "all");
+if (preference === "all") startGoogleTagManager();
 
 trigger.addEventListener("click", () => {
   setNoticeVisible(true);
@@ -27,11 +39,18 @@ trigger.addEventListener("click", () => {
 actions.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-cookie-preference]");
   if (!button) return;
+  preference = button.dataset.cookiePreference;
   try {
-    localStorage.setItem(preferenceKey, button.dataset.cookiePreference);
+    localStorage.setItem(preferenceKey, preference);
   } catch {
     // The notice can still be dismissed for the current page.
   }
+  if (preference === "essential" && tagStarted) {
+    // A fresh document stops tags already running on this page.
+    window.location.reload();
+    return;
+  }
+  if (preference === "all") startGoogleTagManager();
   setNoticeVisible(false);
   if (document.activeElement === button) {
     trigger.focus({ preventScroll: true });
