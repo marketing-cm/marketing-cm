@@ -1,4 +1,5 @@
 const { createHash } = require("node:crypto");
+const { makeUploadToken } = require("../lib/upload-link");
 
 const websiteUrl = "https://www.marketing-cm.at";
 const serviceHours = { bilder: 2, "bilder-neu": 3, texte: 2, design: 3, handy: 2, seite: 2, legal: 1, seo: 3 };
@@ -56,7 +57,26 @@ module.exports = async function handler(req, res) {
         return res.status(409).send("Die Zahlung ist noch nicht bestätigt.");
       }
       const text = "Hallo CM Marketing, ich habe mein Website-Update bezahlt und möchte den Starttermin vereinbaren. Referenz: " + id.slice(-12);
-      return res.redirect(303, "https://wa.me/436765874888?text=" + encodeURIComponent(text));
+      const whatsapp = "https://wa.me/436765874888?text=" + encodeURIComponent(text);
+      const uploadSecret = process.env.UPLOAD_LINK_SECRET || "";
+      if (uploadSecret.length < 32) return res.redirect(303, whatsapp);
+      const uploadToken = makeUploadToken("WEB-" + id.slice(-24), uploadSecret);
+      const upload = websiteUrl + "/upload#" + uploadToken;
+      res.setHeader("Referrer-Policy", "no-referrer");
+      res.setHeader("X-Robots-Tag", "noindex");
+      res.setHeader("Content-Security-Policy", "default-src 'none'; style-src https://www.marketing-cm.at 'self'; img-src https://www.marketing-cm.at 'self'; base-uri 'none'; frame-ancestors 'none'");
+      return res.status(200).send([
+        '<!doctype html><html lang="de"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<title>Zahlung bestätigt | CM Marketing</title>',
+        '<link rel="stylesheet" href="https://www.marketing-cm.at/upload/upload.css"></head><body>',
+        '<header><img src="https://www.marketing-cm.at/cm-logo.png" alt="CM Marketing" width="72" height="72"></header>',
+        '<main><h1>Zahlung bestätigt</h1>',
+        '<p>Danke für deine Buchung. Sende uns deine Projekt-Unterlagen und vereinbare den Starttermin.</p>',
+        '<p><a href="' + upload + '">Projekt-Unterlagen hochladen</a></p>',
+        '<p><a href="' + whatsapp + '">Starttermin per WhatsApp vereinbaren</a></p>',
+        '</main></body></html>'
+      ].join(""));
     } catch (error) {
       console.error("Update checkout verification", error.message);
       return res.status(502).send("Die Zahlungsbestätigung konnte gerade nicht geprüft werden.");
@@ -97,7 +117,7 @@ module.exports = async function handler(req, res) {
     "line_items[0][price_data][tax_behavior]": "exclusive",
     "line_items[0][price_data][product_data][name]": payment === "deposit"
       ? "Website-Update – 50 % Anzahlung" : "Website-Update – Vorauszahlung mit 2 % Skonto",
-    "line_items[0][price_data][product_data][description]": "Vorauszahlung auf den geschätzten Aufwand von " + quote.hours + " Stunden.",
+    "line_items[0][price_data][product_data][description]": "Vorauszahlung auf den geschätzten Aufwand von " + quote.hours + " Stunden." + (payment === "deposit" ? " Restzahlung nach Fertigstellung und deiner Freigabe." : ""),
     "line_items[0][quantity]": "1",
     "line_items[0][tax_rates][0]": taxRate,
   });

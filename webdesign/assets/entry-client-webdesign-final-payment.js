@@ -181,7 +181,10 @@ const fullTotal = euroAmount.format(Math.round(g.summe * 98) * 1.2 / 100);
   (0,B.jsx)("legend",{className:"cm-q",children:"Wie möchtest du bezahlen?"}),
   (0,B.jsxs)("label",{className:"cm-choice",children:[
     (0,B.jsx)("input",{type:"radio",name:"payment",value:"deposit",required:true}),
-    (0,B.jsx)("span",{children:"50 % Anzahlung · "+depositTotal+" inkl. USt."})
+    (0,B.jsxs)("span",{className:"grid gap-0.5 text-left",children:[
+      (0,B.jsx)("strong",{children:"50 % Anzahlung · "+depositTotal+" inkl. USt."}),
+      (0,B.jsx)("small",{children:"Restzahlung nach Fertigstellung und deiner Freigabe."})
+    ]})
   ]}),
   (0,B.jsxs)("label",{className:"cm-choice",children:[
     (0,B.jsx)("input",{type:"radio",name:"payment",value:"full",required:true}),
