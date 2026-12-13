@@ -15,6 +15,10 @@
     {
       "source": "/api/website-check",
       "destination": "https://marketing-cm-website-check.vercel.app/api/website-check"
+    },
+    {
+      "source": "/api/update-checkout",
+      "destination": "https://marketing-cm-update-checkout.vercel.app/api/update-checkout"
     }
   ]
 }
