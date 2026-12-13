@@ -1,0 +1,24 @@
+{
+  "name": "cm-onboarding-20261213",
+  "version": "1.0.0",
+  "description": "",
+  "main": "cookie-settings.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marketing-cm/marketing-cm.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/marketing-cm/marketing-cm/issues"
+  },
+  "homepage": "https://github.com/marketing-cm/marketing-cm#readme",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

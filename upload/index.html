@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Projekt-Unterlagen hochladen | CM Marketing</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/upload/upload.css">
+  <script src="/upload/upload.js" defer></script>
+</head>
+<body>
+  <header><a href="/" aria-label="CM Marketing Startseite"><img src="/cm-logo.png" alt="CM Marketing" width="72" height="72"></a></header>
+  <main>
+    <h1>Deine Projekt-Unterlagen</h1>
+    <p id="intro">Lade Bilder, Logos oder PDFs für dein Website-Projekt hoch.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <form hidden>
+      <label for="files">Bilder und PDFs</label>
+      <input id="files" name="files" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple aria-describedby="formats">
+      <small id="formats">JPG, PNG, WebP oder PDF. Bis zu 10 Dateien und insgesamt 3,8 MB pro Sendung.</small>
+      <label for="notes">Zusätzliche Angaben <small>(optional)</small></label>
+      <textarea id="notes" name="notes" rows="5" maxlength="3000" placeholder="Was sollen wir bei deiner Website beachten?"></textarea>
+      <fieldset>
+        <legend>Vorzeitiger Projektstart</legend>
+        <label class="opt-in"><input name="earlyStart" type="checkbox" value="yes" aria-describedby="early-start-info"><span id="early-start-text"></span></label>
+        <p id="early-start-info">Wenn du nach dem gewünschten vorzeitigen Beginn rechtzeitig zurücktrittst, kann bereits geleistete Arbeit unter den gesetzlichen Voraussetzungen anteilig verrechnet werden. <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20008847&amp;Paragraf=16" target="_blank" rel="noopener noreferrer">§ 16 FAGG nachlesen</a>.</p>
+      </fieldset>
+      <button type="submit">Unterlagen senden</button>
+    </form>
+  </main>
+  <footer><a href="/rechtliches.html#datenschutz">Datenschutz</a><a href="/rechtliches.html#impressum">Impressum</a></footer>
+</body>
+</html>

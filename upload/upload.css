@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #24211d; background: #f7f4ed; font: 1rem/1.55 system-ui, sans-serif; }
+header, footer { padding: .8rem max(1.25rem, calc((100% - 44rem) / 2)); background: #191816; color: #fffaf0; }
+header img { display: block; object-fit: contain; }
+main { width: min(100% - 2rem, 44rem); margin: 2rem auto; padding: clamp(1.2rem, 5vw, 2.5rem); background: white; border-radius: 1rem; }
+h1 { margin: 0; line-height: 1.15; font-size: clamp(2rem, 6vw, 3rem); }
+form:not([hidden]) { display: grid; gap: .6rem; }
+label, legend { font-weight: 650; }
+textarea, input[type=file] { width: 100%; padding: .8rem; border: 1px solid #b1aa9e; border-radius: .5rem; font: inherit; }
+small, #early-start-info { color: #5b5148; }
+label small { font-weight: 400; }
+fieldset { min-width: 0; padding: 1rem; margin: .8rem 0; border: 1px solid #c8b9ad; border-radius: .65rem; }
+.opt-in { display: grid; grid-template-columns: auto 1fr; gap: .65rem; font-weight: 400; }
+.opt-in input { align-self: start; margin-top: .35rem; accent-color: #78212c; }
+#early-start-info { margin: .65rem 0 0; font-size: .9rem; }
+a { color: inherit; text-underline-offset: .15em; }
+button { width: fit-content; padding: .8rem 1.35rem; border: 0; border-radius: 2rem; background: #78212c; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+footer { display: flex; gap: 1.2rem; font-size: .9rem; }
