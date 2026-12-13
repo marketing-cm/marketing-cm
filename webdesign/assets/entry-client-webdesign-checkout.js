@@ -18,7 +18,7 @@ Error generating stack: `+e.message+`
 const webdesignAnalyticsEvents = new Set([
   "webdesign_rechner_start", "webdesign_quiz_angebot", "webdesign_quiz_schritt",
   "webdesign_ki_check_start", "webdesign_ki_check_ergebnis",
-  "webdesign_anfrage_oeffnen", "webdesign_whatsapp"
+  "webdesign_anfrage_oeffnen", "webdesign_whatsapp", "webdesign_zahlung_start"
 ]);
 function queueAnalyticsCommand() {
   (window.dataLayer ||= []).push(arguments);
@@ -71,10 +71,8 @@ function Tf(){if(typeof document>`u`||document.getElementById(`cm-gtm`))return;l
   }
 },S=_===`neu`?[kf.find(e=>e.key===a)?.label,...Af.filter(e=>s.includes(e.key)).map(e=>e.label)].filter(Boolean).join(`, `):jf.filter(e=>l.includes(e.key)).map(e=>e.label).join(`, `),C=_===`neu`?`${$(h.summe)} netto`:`ca. ${$(g.summe)} netto (${g.stunden} Std. à ${$(80)})`,w=_===`neu`?`${$(h.anzahlung)} netto Anzahlung, Rest ${$(h.rest)} nach Fertigstellung (oder Gesamtzahlung mit Skonto: ${$(h.skontoPreis)} netto)`:`Ersteinschätzung ${$(80)} netto`,T=e=>{
   e.preventDefault();
-  const consultation = e.nativeEvent.submitter?.value === "beratung";
   const details = [...new FormData(e.currentTarget)].filter(([key,value]) => key !== "hp" && value).map(([key,value]) => key + ": " + value);
-  const subject = consultation ? "Telefonische Erstberatung – 80 € netto" : "Website-Slot anfragen";
-  if (consultation) details.push("Erstberatung: 80 € netto");
+  const subject = _ === "neu" ? "Angebot für eine neue Website anfragen" : "Website-Slot anfragen";
   details.push("Ausgewählt: " + (S || "Keine Leistungen ausgewählt"), "Berechneter Paketpreis: " + C);
   if (_ === "update" && audit) {
     details.push(audit.manual ? "Leistungen selbst ausgewählt. Kein KI-Check verfügbar." : "KI-Befund: " + audit.summary);
@@ -88,8 +86,8 @@ function Tf(){if(typeof document>`u`||document.getElementById(`cm-gtm`))return;l
       details.push((selectedKey ? "Ausgewählt: " : "Abgewählt: ") + label + " – " + item.reason);
     }
   }
-  if (!consultation && _ === "neu") details.push("Abwicklung: Angebotsbestätigung und Rechnung per E-Mail.");
-  wf("webdesign_anfrage_oeffnen", { angebot: _, anfrage_typ: consultation ? "beratung" : _ === "neu" ? "angebot" : "slot" });
+  if (_ === "neu") details.push("Abwicklung: Angebotsbestätigung und Rechnung per E-Mail.");
+  wf("webdesign_anfrage_oeffnen", { angebot: _, anfrage_typ: _ === "neu" ? "angebot" : "slot" });
   window.location.href = "mailto:info@marketing-cm.at?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(details.join(String.fromCharCode(10)));
   f("done");
 },ee=_===`neu`?``:Df,te=n?{}:{initial:{opacity:0,x:30},animate:{opacity:1,x:0},exit:{opacity:0,x:-30},transition:{duration:.35,ease:Pf}};return(0,B.jsx)(`section`,{id:`rechner`,className:`cm-quiz-section scroll-mt-20`,children:(0,B.jsxs)(yf,{children:[(0,B.jsxs)(Sf,{className:`grid gap-5 mb-10`,children:[(0,B.jsx)(`p`,{className:`cm-eyebrow cm-rose`,children:`Website-Preisrechner`}),(0,B.jsxs)(`h2`,{className:`cm-h2`,children:[`Dein Preis in `,(0,B.jsx)(`span`,{children:`einer Minute.`})]})]}),(0,B.jsxs)(`div`,{className:`cm-quiz`,children:[(0,B.jsxs)(`div`,{className:`cm-quiz-main`,children:[(0,B.jsx)(`div`,{className:`cm-progress`,"aria-hidden":!0,children:(0,B.jsx)(`span`,{style:{width:`${Math.min(r,3)/3*100}%`}})}),(0,B.jsxs)(Fc,{mode:`wait`,children:[r===0&&(0,B.jsxs)(Du.div,{...te,className:`grid gap-4`,children:[(0,B.jsx)(`p`,{className:`cm-q`,children:`Was hast du vor?`}),(0,B.jsx)(zf,{active:e===`update`,onClick:()=>y(`update`),label:`Meine Website aktualisieren`,hint:`Bilder, Texte, moderneres Design`,meta:`80 € / Std.`}),(0,B.jsx)(zf,{active:e===`neu`,onClick:()=>y(`neu`),label:`Eine neue Website`,hint:`Neu aufgebaut, mobil optimiert`,meta:`ab ${$(1490)}`})]},`s0`),r===1&&_===`neu`&&(0,B.jsxs)(Du.div,{...te,className:`grid gap-4`,children:[(0,B.jsx)(`p`,{className:`cm-q`,children:`Wie groß soll deine Website sein?`}),kf.map(e=>(0,B.jsx)(zf,{active:a===e.key,onClick:()=>o(e.key),label:e.label,hint:e.hint,meta:$(e.preis??0)},e.key))]},`n1`),r===2&&_===`neu`&&(0,B.jsxs)(Du.div,{...te,className:`grid gap-4`,children:[(0,B.jsxs)(`p`,{className:`cm-q`,children:[`Was soll noch dabei sein? `,(0,B.jsx)(`small`,{children:`Mehrfachauswahl`})]}),(0,B.jsx)(`div`,{className:`cm-choice-grid`,children:Af.map(e=>(0,B.jsx)(zf,{active:s.includes(e.key),onClick:()=>v(s,c,e.key),label:e.label,hint:e.hint,meta:(e.preis<0?`− `:`+ `)+$(Math.abs(e.preis??0))},e.key))})]},`n2`),r===1&&_===`update`&&(0,B.jsxs)(`form`,{
@@ -143,7 +141,11 @@ function Tf(){if(typeof document>`u`||document.getElementById(`cm-gtm`))return;l
       (0,B.jsx)("small",{children:"Ich möchte ein separates Angebot dafür erhalten. Der Website-Preis bleibt gleich."})
     ]})
   ]
-}),(0,B.jsx)(`input`,{name:`hp`,tabIndex:-1,autoComplete:`off`,className:`hidden`,"aria-hidden":!0}),(0,B.jsxs)(`p`,{className:`text-xs cm-muted`,children:[`Deine Angaben werden zur Bearbeitung deiner Anfrage verarbeitet. Mehr im `,(0,B.jsx)(`a`,{href:`/rechtliches.html#datenschutz`,className:`underline`,children:`Datenschutz`}),`.`]}),d===`error`&&(0,B.jsx)(`p`,{className:`text-sm text-destructive`,children:p}),(0,B.jsxs)(`button`,{type:`submit`,className:`cm-btn w-fit`,disabled:d===`sending`||(_===`update`&&!l.length),children:[_===`neu`?`Angebot zum berechneten Preis anfragen`:`Slot zum berechneten Preis anfragen`,` `,(0,B.jsx)(zu,{className:`size-4`})]}),_===`update`&&(0,B.jsx)(`button`,{type:`submit`,value:`beratung`,className:`cm-link w-fit`,children:`Telefonische Erstberatung mit CM Marketing anfragen – 80 € netto`})]})},`s3`)]}),e&&_===`update`&&(0,B.jsxs)(`aside`,{
+}),(0,B.jsx)(`input`,{name:`hp`,tabIndex:-1,autoComplete:`off`,className:`hidden`,"aria-hidden":!0}),(0,B.jsxs)(`p`,{className:`text-xs cm-muted`,children:[`Deine Angaben werden zur Bearbeitung deiner Anfrage verarbeitet. Mehr im `,(0,B.jsx)(`a`,{href:`/rechtliches.html#datenschutz`,className:`underline`,children:`Datenschutz`}),`.`]}),d===`error`&&(0,B.jsx)(`p`,{className:`text-sm text-destructive`,children:p}),(0,B.jsxs)(`button`,{type:`submit`,className:`cm-btn w-fit`,disabled:d===`sending`||(_===`update`&&!l.length),children:[_===`neu`?`Angebot zum berechneten Preis anfragen`:`Slot zum berechneten Preis anfragen`,` `,(0,B.jsx)(zu,{className:`size-4`})]}),_==="update"&&(0,B.jsx)("a",{
+  className:"cm-link w-fit",href:"https://buy.stripe.com/14A5kDfOl5Ste4l3ss4F200",
+  onClick:()=>wf("webdesign_zahlung_start",{angebot:"update",anfrage_typ:"beratung"}),
+  children:"Telefonische Erstberatung buchen – 80 € netto (96 € inkl. USt.)"
+})]})},`s3`)]}),e&&_===`update`&&(0,B.jsxs)(`aside`,{
   className:`cm-billing`, "aria-label":`So rechnen wir ab`,children:[
     (0,B.jsx)(`strong`,{children:`So rechnen wir ab`}),
     (0,B.jsx)(`p`,{children:`80 € netto pro Stunde. Wir verrechnen nur die tatsächlich geleistete Arbeitszeit.`}),
