@@ -18,11 +18,15 @@ function calculateQuote(services, payment) {
 async function stripeRequest(path, key, options = {}) {
   const response = await fetch("https://api.stripe.com/v1/" + path, {
     ...options,
-    headers: { Authorization: "Bearer " + key, "Stripe-Version": "2026-11-18.endive", ...options.headers },
+    headers: { Authorization: "Bearer " + key, ...options.headers },
     signal: AbortSignal.timeout(12000),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error("Stripe HTTP " + response.status + " " + (result.error?.code || ""));
+  if (!response.ok) {
+    const details = [result.error?.type, result.error?.code, result.error?.param]
+      .filter(value => typeof value === "string" && /^[a-z0-9_\[\].]{1,120}$/i.test(value));
+    throw new Error("Stripe HTTP " + response.status + " " + details.join(" "));
+  }
   return result;
 }
 
@@ -79,7 +83,6 @@ module.exports = async function handler(req, res) {
     billing_address_collection: "required",
     success_url: websiteUrl + "/api/update-checkout?session_id={CHECKOUT_SESSION_ID}",
     cancel_url: websiteUrl + "/onboarding#rechner",
-    integration_identifier: "cm_update_checkout_vjfkqpxm",
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": String(quote.net),
     "line_items[0][price_data][tax_behavior]": "exclusive",
