@@ -25,7 +25,15 @@ async function stripeRequest(path, key, options = {}) {
   if (!response.ok) {
     const details = [result.error?.type, result.error?.code, result.error?.param]
       .filter(value => typeof value === "string" && /^[a-z0-9_\[\].]{1,120}$/i.test(value));
-    throw new Error("Stripe HTTP " + response.status + " " + details.join(" "));
+    let message = typeof result.error?.message === "string" ? result.error.message : "";
+    if (options.body instanceof URLSearchParams) {
+      for (const field of ["customer_email", "metadata[website]", "payment_intent_data[metadata][website]"]) {
+        const value = options.body.get(field);
+        if (value) message = message.replaceAll(value, "[redacted]");
+      }
+    }
+    message = message.replace(/\b(?:rk|sk)_(?:live|test)_\S+/g, "[redacted]");
+    throw new Error("Stripe HTTP " + response.status + " " + details.join(" ") + " " + message.slice(0, 300));
   }
   return result;
 }
@@ -79,6 +87,7 @@ module.exports = async function handler(req, res) {
   const idempotencyKey = createHash("sha256").update(JSON.stringify([requestId, email, metadata])).digest("hex");
   const body = new URLSearchParams({
     mode: "payment",
+    "managed_payments[enabled]": "false",
     customer_email: email,
     billing_address_collection: "required",
     success_url: websiteUrl + "/api/update-checkout?session_id={CHECKOUT_SESSION_ID}",
