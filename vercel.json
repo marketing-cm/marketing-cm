@@ -11,6 +11,10 @@
     {
       "source": "/upload",
       "destination": "/upload/index.html"
+    },
+    {
+      "source": "/api/website-check",
+      "destination": "https://marketing-cm-website-check.vercel.app/api/website-check"
     }
   ]
 }
