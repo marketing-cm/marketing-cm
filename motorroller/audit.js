@@ -1,5 +1,5 @@
 const measures = [
-  { title: "Abholung zu Hause als Kaufargument sichtbar machen", hours: 4, min: 3, max: 5, description: "Einen Servicehinweis direkt am Kaufbutton und auf den ausgewählten Anzeigen-Zielseiten platzieren. Die Kurzinfo erklärt Abholung, Werkstattprüfung mit Kostenvoranschlag und Rücklieferung. Fahrzeug, Standort und Kosten voranstellen, wo sie für die Buchung relevant sind.", evidence: "service-title" },
+  { title: "Abholung zu Hause als Kaufargument sichtbar machen", hours: 4, min: 3, max: 5, description: "Gerade beim Onlinekauf fragen sich viele: Wohin mit dem Roller, wenn etwas kaputtgeht? Deshalb soll direkt am Kaufbutton und auf den ausgewählten Anzeigen-Zielseiten klar stehen, dass der Service nach dem Kauf weitergeht und die Kundinnen und Kunden einen Ansprechpartner haben. Der Hinweis erklärt, wann eine Abholung zu Hause möglich ist und wie Werkstattprüfung, Kostenvoranschlag und Rücklieferung ablaufen.", evidence: "service-title" },
   {
     title: "Google Ads Zielseiten einrichten",
     hours: 3,
