@@ -18,6 +18,7 @@ const measures = [
 
 const list = document.querySelector("#measures");
 const email = document.querySelector("#email");
+const hoursTotal = document.querySelector("#hours");
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
 const minimumPages = 2;
@@ -41,10 +42,13 @@ const checkboxes = measures.map((measure, index) => {
     badge.textContent = measure.required ? "Pflicht" : "Optional · empfohlen";
     title.append(badge);
   }
-  const time = document.createElement("span");
-  time.className = "time";
-  time.textContent = measure.categories ? `${measure.hours} Std. pro Seite` : `${measure.hours} Std.`;
-  heading.append(title, time);
+  heading.append(title);
+  if (hoursTotal) {
+    const time = document.createElement("span");
+    time.className = "time";
+    time.textContent = measure.categories ? `${measure.hours} Std. pro Seite` : `${measure.hours} Std.`;
+    heading.append(time);
+  }
   const description = document.createElement("p");
   description.id = `measure-${index}`;
   description.textContent = measure.description;
@@ -66,7 +70,8 @@ const checkboxes = measures.map((measure, index) => {
       categoryCheckboxes.push({ category, checkbox });
     }
     const promotion = document.createElement("p");
-    promotion.textContent = "Für aktuelle Aktionen kann eine eigene Google-Anzeige mit passender Aktionsseite eingerichtet werden. Beispiel: Die Anzeige kündigt 100 € Rabatt auf ausgewählte Modelle an und verlinkt direkt zur Übersicht der teilnehmenden Fahrzeuge. Für jede weitere Aktion lässt sich derselbe Aufbau mit dem neuen Angebot wiederverwenden.";
+    const discount = hoursTotal ? "100 € Rabatt" : "einen Rabatt";
+    promotion.textContent = `Für aktuelle Aktionen kann eine eigene Google-Anzeige mit passender Aktionsseite eingerichtet werden. Beispiel: Die Anzeige kündigt ${discount} auf ausgewählte Modelle an und verlinkt direkt zur Übersicht der teilnehmenden Fahrzeuge. Für jede weitere Aktion lässt sich derselbe Aufbau mit dem neuen Angebot wiederverwenden.`;
     row.append(heading, description, group, promotion);
     list.append(row);
     return null;
@@ -96,9 +101,11 @@ function update() {
   const hours = sum("hours");
   const range = `${sum("min")}–${sum("max")} Std.`;
   const price = `${euro.format(hours * 80)} netto`;
-  document.querySelector("#hours").textContent = `${hours} Std.`;
-  document.querySelector("#range").textContent = hours ? `Planungsspanne ${range}` : "Keine Maßnahmen ausgewählt";
-  document.querySelector("#cost").textContent = price;
+  if (hoursTotal) {
+    hoursTotal.textContent = `${hours} Std.`;
+    document.querySelector("#range").textContent = hours ? `Planungsspanne ${range}` : "Keine Maßnahmen ausgewählt";
+    document.querySelector("#cost").textContent = price;
+  }
   document.querySelector("#count").textContent = `${selected.length} von ${measures.length} Maßnahmen ausgewählt`;
   const missingPages = Math.max(0, minimumPages - categories.length);
   const hint = document.querySelector("#required-pages");
@@ -114,9 +121,8 @@ function update() {
     "Hallo CM Marketing,",
     "",
     "wir möchten diese Maßnahmen für Motorroller.de besprechen:",
-    ...selected.map(({ title, hours, categories }) => `- ${title}${categories ? ": " + categories.join(", ") : ""} (${hours} Std.)`),
-    "",
-    `Geschätzt: ${hours} Std. (${range}), ${price} (Reverse Charge nach § 13b Abs. 1 und 5 UStG: Rechnung ohne Umsatzsteuerausweis bei erfüllten Voraussetzungen).`,
+    ...selected.map(({ title, hours, categories }) => `- ${title}${categories ? ": " + categories.join(", ") : ""}${hoursTotal ? ` (${hours} Std.)` : ""}`),
+    ...(hoursTotal ? ["", `Geschätzt: ${hours} Std. (${range}), ${price} (Reverse Charge nach § 13b Abs. 1 und 5 UStG: Rechnung ohne Umsatzsteuerausweis bei erfüllten Voraussetzungen).`] : []),
     ...(excluded.length ? ["", "Abgewählt:", ...excluded.map(({ title }) => `- ${title}`)] : []),
   ].join("\r\n");
   email.href = `mailto:info@marketing-cm.at?subject=${encodeURIComponent("Motorroller.de – Website-Optimierung")}&body=${encodeURIComponent(body)}`;
