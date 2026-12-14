@@ -43,6 +43,9 @@ const checkboxes = measures.map((measure, index) => {
   time.className = "time";
   time.textContent = measure.categories ? `${measure.hours} Std. pro Seite` : `${measure.hours} Std.`;
   heading.append(title, time);
+  const description = document.createElement("p");
+  description.id = `measure-${index}`;
+  description.textContent = measure.description;
   if (measure.categories) {
     const group = document.createElement("fieldset");
     group.className = "category-options";
@@ -65,9 +68,6 @@ const checkboxes = measures.map((measure, index) => {
     return null;
   }
   label.append(input, heading);
-  const description = document.createElement("p");
-  description.id = `measure-${index}`;
-  description.textContent = measure.description;
   row.append(label, description);
   if (measure.evidence) {
     const link = document.createElement("a");
