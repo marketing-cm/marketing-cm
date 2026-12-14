@@ -7,11 +7,11 @@ const measures = [
     categories: ["25-km/h-Roller", "45-km/h-Roller", "125-ccm-Roller", "300-ccm-Roller", "E-Roller", "Motorräder", "Drei- und Vierradroller", "Kabinenroller", "Quad / ATV", "E-Tretroller", "E-Bikes", "Aktuelle Aktion(en)"],
   },
   { title: "Mobile Fahrzeugauswahl vereinfachen", hours: 3, min: 3, max: 3, description: "Relevante Filter als Schnellwahl anbieten und Produktkarten einheitlich aufbauen. Preis, Verfügbarkeit und Fahrzeugdetails sollen beim Vergleich leicht erfassbar sein.", evidence: "modelle" },
-  { title: "Kaufentscheidung auf der Produktseite erleichtern", hours: 6, min: 5, max: 7, description: "Lieferzeit, Lieferumfang und Finanzierung am Kaufbereich verständlich zusammenfassen. Beratung als Alternative für Interessenten mit Rückfragen anbieten.", evidence: "service" },
+  { title: "Kaufentscheidung auf der Produktseite erleichtern", required: true, hours: 6, min: 5, max: 7, description: "Lieferzeit, Lieferumfang und Finanzierung am Kaufbereich verständlich zusammenfassen. Beratung als Alternative für Interessenten mit Rückfragen anbieten.", evidence: "service" },
   { title: "Mobile Ladezeit messen und verbessern", hours: 6, min: 5, max: 7, description: "Start-, Kategorie- und Produktseite mobil messen. Je nach Befund den ersten sichtbaren Banner priorisieren, weitere Bilder verzögert laden und Bildgrößen optimieren. Vorher und nachher vergleichen.", evidence: "aktion" },
-  { title: "Google Ads Kampagne neu anlegen oder bearbeiten", hours: 6, min: 6, max: 6, description: "Die Kampagne nach Fahrzeugkategorien strukturieren. Anzeigen und Suchbegriffe auf die passenden Produktseiten abstimmen und jede Anzeige mit der Seite verknüpfen, auf der das beworbene Fahrzeug oder Angebot direkt zu finden ist." },
-  { title: "Marktanalyse für Suchbegriffe und gefragte Modelle", hours: 2, min: 2, max: 2, description: "Relevante Google-Suchbegriffe je Fahrzeugkategorie nach Nachfrage und Kaufabsicht vergleichen. Mit vorhandenen Verkaufsdaten abgleichen, welche Modelle sich am besten verkaufen. Daraus ableiten, welche Suchbegriffe und Fahrzeuge in den Anzeigen Vorrang bekommen." },
-  { title: "Startklar machen und Ergebnisse auswerten", hours: 3, min: 3, max: 4, description: "Die ausgewählten Änderungen mobil prüfen. Für den ersten Vergleich Käufe, Kaufwert, Kosten pro Kauf und Beratungsanfragen festhalten. Den Auswertungszeitpunkt nach Datenmenge planen." },
+  { title: "Google Ads Kampagne neu anlegen oder bearbeiten", required: true, hours: 6, min: 6, max: 6, description: "Die Kampagne nach Fahrzeugkategorien strukturieren. Anzeigen und Suchbegriffe auf die passenden Produktseiten abstimmen und jede Anzeige mit der Seite verknüpfen, auf der das beworbene Fahrzeug oder Angebot direkt zu finden ist." },
+  { title: "Marktanalyse für Suchbegriffe und gefragte Modelle", required: true, hours: 2, min: 2, max: 2, description: "Relevante Google-Suchbegriffe je Fahrzeugkategorie nach Nachfrage und Kaufabsicht vergleichen. Mit vorhandenen Verkaufsdaten abgleichen, welche Modelle sich am besten verkaufen. Daraus ableiten, welche Suchbegriffe und Fahrzeuge in den Anzeigen Vorrang bekommen." },
+  { title: "Startklar machen und Ergebnisse auswerten", required: true, hours: 3, min: 3, max: 4, description: "Die ausgewählten Änderungen mobil prüfen. Für den ersten Vergleich Käufe, Kaufwert, Kosten pro Kauf und Beratungsanfragen festhalten. Den Auswertungszeitpunkt nach Datenmenge planen." },
   { title: "Bestehendes Design und Bilder modernisieren", hours: 12, min: 12, max: 12, optional: true, description: "Das bestehende Shopdesign mit frischer Typografie, mehr Freiraum und einheitlicher Bildsprache weiterentwickeln. Vorhandene Bilder für die zentralen Anzeigen-Zielseiten und das Produktseiten-Template aufbereiten. Logo und Wiedererkennung bleiben erhalten." },
   { title: "Beratungsquiz mit persönlichen Fahrzeugempfehlungen entwickeln", hours: 16, min: 16, max: 16, optional: true, description: "Wir möchten die Beratungsqualität eures renommierten Familienunternehmens auf die Website übertragen, damit sich eure Kundinnen und Kunden online genauso gut aufgehoben fühlen wie bei euch vor Ort. Dafür entwickeln wir ein geführtes Quiz mit persönlichen Fahrzeugempfehlungen. Antworten mit vorhandenen Shopdaten wie Fahrzeugtyp, Geschwindigkeit, Farbe, Preis und Verfügbarkeit abgleichen. Kalkuliert für eine erste Version mit nutzbaren Produktmerkmalen im bestehenden Shop.", evidence: "beratung" },
 ];
@@ -20,6 +20,7 @@ const list = document.querySelector("#measures");
 const email = document.querySelector("#email");
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
+const minimumPages = 2;
 const categoryCheckboxes = [];
 const checkboxes = measures.map((measure, index) => {
   const row = document.createElement("div");
@@ -27,16 +28,17 @@ const checkboxes = measures.map((measure, index) => {
   const label = document.createElement("label");
   const input = document.createElement("input");
   input.type = "checkbox";
-  input.checked = !measure.optional;
+  input.checked = Boolean(measure.required);
+  input.disabled = Boolean(measure.required);
   input.setAttribute("aria-describedby", `measure-${index}`);
   const heading = document.createElement("span");
   heading.className = "measure-heading";
   const title = document.createElement("strong");
   title.textContent = measure.title;
-  if (measure.optional) {
+  if (measure.required || measure.optional) {
     const badge = document.createElement("span");
     badge.className = "option-badge";
-    badge.textContent = "Optional · empfohlen";
+    badge.textContent = measure.required ? "Pflicht" : "Optional · empfohlen";
     title.append(badge);
   }
   const time = document.createElement("span");
@@ -50,7 +52,7 @@ const checkboxes = measures.map((measure, index) => {
     const group = document.createElement("fieldset");
     group.className = "category-options";
     const legend = document.createElement("legend");
-    legend.textContent = "Für welche Kategorien oder Aktionen möchtet ihr werben?";
+    legend.textContent = "Wählt mindestens zwei Kategorien oder Aktionen";
     group.append(legend);
     for (const category of measure.categories) {
       const option = document.createElement("label");
@@ -83,9 +85,9 @@ const checkboxes = measures.map((measure, index) => {
 });
 
 function update() {
+  const categories = categoryCheckboxes.filter(({ checkbox }) => checkbox.checked).map(({ category }) => category);
   const selected = measures.flatMap((measure, index) => {
-    if (!measure.categories) return checkboxes[index].checked ? [measure] : [];
-    const categories = categoryCheckboxes.filter(({ checkbox }) => checkbox.checked).map(({ category }) => category);
+    if (!measure.categories) return measure.required || checkboxes[index].checked ? [measure] : [];
     if (!categories.length) return [];
     const hours = measure.hours * categories.length;
     return [{ ...measure, hours, min: hours, max: hours, categories }];
@@ -98,8 +100,15 @@ function update() {
   document.querySelector("#range").textContent = hours ? `Planungsspanne ${range}` : "Keine Maßnahmen ausgewählt";
   document.querySelector("#cost").textContent = price;
   document.querySelector("#count").textContent = `${selected.length} von ${measures.length} Maßnahmen ausgewählt`;
-  email.hidden = !hours;
-  if (!hours) return;
+  const missingPages = Math.max(0, minimumPages - categories.length);
+  const hint = document.querySelector("#required-pages");
+  hint.hidden = missingPages === 0;
+  hint.textContent = missingPages === 1 ? "Wählt noch eine Zielseite, um eure Auswahl zu besprechen." : "Wählt mindestens zwei Zielseiten, um eure Auswahl zu besprechen.";
+  email.hidden = missingPages > 0;
+  if (missingPages) {
+    email.removeAttribute("href");
+    return;
+  }
   const excluded = measures.filter(({ title }) => !selected.some((measure) => measure.title === title));
   const body = [
     "Hallo CM Marketing,",
@@ -114,7 +123,7 @@ function update() {
 }
 
 document.querySelector("#reset").addEventListener("click", () => {
-  checkboxes.forEach((checkbox, index) => { if (checkbox) checkbox.checked = !measures[index].optional; });
+  checkboxes.forEach((checkbox, index) => { if (checkbox) checkbox.checked = Boolean(measures[index].required); });
   categoryCheckboxes.forEach(({ checkbox }) => { checkbox.checked = false; });
   update();
 });
