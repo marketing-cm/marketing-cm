@@ -13,7 +13,7 @@ const measures = [
   { title: "Marktanalyse für Suchbegriffe und gefragte Modelle", hours: 2, min: 2, max: 2, description: "Relevante Google-Suchbegriffe je Fahrzeugkategorie nach Nachfrage und Kaufabsicht vergleichen. Mit vorhandenen Verkaufsdaten abgleichen, welche Modelle sich am besten verkaufen. Daraus ableiten, welche Suchbegriffe und Fahrzeuge in den Anzeigen Vorrang bekommen." },
   { title: "Startklar machen und Ergebnisse auswerten", hours: 3, min: 3, max: 4, description: "Die ausgewählten Änderungen mobil prüfen. Für den ersten Vergleich Käufe, Kaufwert, Kosten pro Kauf und Beratungsanfragen festhalten. Den Auswertungszeitpunkt nach Datenmenge planen." },
   { title: "Bestehendes Design und Bilder modernisieren", hours: 12, min: 12, max: 12, optional: true, description: "Das bestehende Shopdesign mit frischer Typografie, mehr Freiraum und einheitlicher Bildsprache weiterentwickeln. Vorhandene Bilder für die zentralen Anzeigen-Zielseiten und das Produktseiten-Template aufbereiten. Logo und Wiedererkennung bleiben erhalten." },
-  { title: "Beratungsquiz mit persönlichen Fahrzeugempfehlungen entwickeln", hours: 20, min: 16, max: 24, optional: true, description: "Wir möchten die Beratungsqualität eures renommierten Familienunternehmens auf die Website übertragen, damit sich eure Kundinnen und Kunden online genauso gut aufgehoben fühlen wie bei euch vor Ort. Dafür entwickeln wir ein geführtes Quiz mit persönlichen Fahrzeugempfehlungen. Antworten mit vorhandenen Shopdaten wie Fahrzeugtyp, Geschwindigkeit, Farbe, Preis und Verfügbarkeit abgleichen. Kalkuliert für eine erste Version mit nutzbaren Produktmerkmalen im bestehenden Shop.", evidence: "beratung" },
+  { title: "Beratungsquiz mit persönlichen Fahrzeugempfehlungen entwickeln", hours: 16, min: 16, max: 16, optional: true, description: "Wir möchten die Beratungsqualität eures renommierten Familienunternehmens auf die Website übertragen, damit sich eure Kundinnen und Kunden online genauso gut aufgehoben fühlen wie bei euch vor Ort. Dafür entwickeln wir ein geführtes Quiz mit persönlichen Fahrzeugempfehlungen. Antworten mit vorhandenen Shopdaten wie Fahrzeugtyp, Geschwindigkeit, Farbe, Preis und Verfügbarkeit abgleichen. Kalkuliert für eine erste Version mit nutzbaren Produktmerkmalen im bestehenden Shop.", evidence: "beratung" },
 ];
 
 const list = document.querySelector("#measures");
@@ -105,7 +105,7 @@ function update() {
     "wir möchten diese Maßnahmen für Motorroller.de besprechen:",
     ...selected.map(({ title, hours, categories }) => `- ${title}${categories ? ": " + categories.join(", ") : ""} (${hours} Std.)`),
     "",
-    `Geschätzt: ${hours} Std. (${range}), ${price}.`,
+    `Geschätzt: ${hours} Std. (${range}), ${price} (Reverse Charge nach § 13b Abs. 1 und 5 UStG: Rechnung ohne Umsatzsteuerausweis bei erfüllten Voraussetzungen).`,
     ...(excluded.length ? ["", "Abgewählt:", ...excluded.map(({ title }) => `- ${title}`)] : []),
   ].join("\r\n");
   email.href = `mailto:info@marketing-cm.at?subject=${encodeURIComponent("Motorroller.de – Website-Optimierung")}&body=${encodeURIComponent(body)}`;
