@@ -35,7 +35,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .header-link:hover { border-color: var(--coral); color: var(--coral); }
 .hero { background: var(--ink); color: var(--paper); padding-block: clamp(2.6rem, 8vw, 6.5rem); }
-.hero-grid, .service-highlight { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(1.6rem, 6vw, 5rem); }
+.service-highlight { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(1.6rem, 6vw, 5rem); }
 .eyebrow { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--burgundy); margin-bottom: .85rem; }
 .hero .eyebrow { color: var(--coral); }
 h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -.055em; }
@@ -49,7 +49,8 @@ em { font-family: Georgia, serif; font-weight: 400; color: var(--burgundy); }
 .button { display: inline-flex; gap: .75rem; align-items: center; justify-content: center; margin-top: 1.4rem; padding: .8rem 1.25rem; min-height: 46px; border-radius: 999px; background: var(--burgundy); color: #fff; text-decoration: none; font-weight: 650; }
 .button[hidden] { display: none; }
 .hero .button { background: var(--coral); color: var(--ink); }
-.hero-photo { background: #e7e1d5; border-radius: 1.1rem; overflow: hidden; color: var(--ink); }
+.hero-layout { display: grid; gap: clamp(1.5rem, 4vw, 2.8rem); }
+.hero-photo { background: #101113; border: 1px solid #fffaf02b; border-radius: 1.1rem; overflow: hidden; color: var(--paper); }
 .hero-photo img { display: block; width: 100%; height: auto; }
 .service-highlight img, .evidence img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .hero-photo figcaption, .service-highlight figcaption { padding: .65rem .95rem; font-size: .75rem; }
@@ -88,9 +89,8 @@ fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 32px); }
-  .hero-grid, .service-highlight, .evidence, .scope-grid { grid-template-columns: 1fr; }
+  .service-highlight, .evidence, .scope-grid { grid-template-columns: 1fr; }
   .service-highlight figure { order: 1; }
-  .hero-photo { max-width: 440px; }
   .summary { position: static; }
   .header-link { font-size: .78rem; padding-inline: .8rem; }
   .brand img { width: 105px; }
