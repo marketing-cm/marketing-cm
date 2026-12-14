@@ -4,12 +4,20 @@
   font-display: swap;
   font-weight: 100 900;
 }
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/motorroller/instrument-serif-italic.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+}
 :root {
   color-scheme: light;
-  --ink: #181914;
-  --paper: #f5f2ea;
-  --burgundy: #741d27;
-  --coral: #ed9284;
+  --ink: #171814;
+  --paper: #f6f4ed;
+  --burgundy: #741e25;
+  --burgundy-hover: #942f36;
+  --coral: #e58a7c;
   --line: #d7d0c3;
   font-family: Geist, system-ui, sans-serif;
   color: var(--ink);
@@ -20,7 +28,7 @@ body, figure, p { margin: 0; }
 a { color: var(--burgundy); text-underline-offset: .21em; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #aa4d4a; outline-offset: 4px; }
 .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-.top { background: #171814; color: #fffaf0; }
+.top { background: var(--ink); color: #fffaf0; }
 .top-inner, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
 .top-inner { min-height: 5.2rem; padding-block: 0; }
 .brand { display: inline-flex; align-items: center; mix-blend-mode: screen; }
@@ -34,27 +42,28 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   font-weight: 500;
 }
 .header-link:hover { border-color: var(--coral); color: var(--coral); }
-.hero { background: var(--ink); color: var(--paper); padding-block: clamp(2.6rem, 8vw, 6.5rem); }
+.hero { background: linear-gradient(115deg, #211211 25%, #37191c 100%); color: #fffaf0; border-bottom: .3rem solid var(--burgundy); padding-block: clamp(2.6rem, 6vw, 5rem); }
 .service-highlight { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(1.6rem, 6vw, 5rem); }
 .eyebrow { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--burgundy); margin-bottom: .85rem; }
-.hero .eyebrow { color: var(--coral); }
+.hero .eyebrow { display: flex; align-items: center; gap: .75rem; color: inherit; }
+.hero .eyebrow::before { content: ""; flex: 0 0 1.5rem; height: 2px; background: var(--coral); }
 h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -.055em; }
-h1 { font-size: clamp(3rem, 7vw, 6.8rem); }
+h1 { font-size: clamp(2.7rem, 7vw, 6rem); font-weight: 800; letter-spacing: -.075em; }
 h2 { font-size: clamp(2.25rem, 5vw, 4.35rem); }
 h3 { font-size: 1.55rem; }
-em { font-family: Georgia, serif; font-weight: 400; color: var(--burgundy); }
-.hero em { color: var(--coral); }
+em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--burgundy); }
+.hero em, .scope h2 em, .scope .eyebrow { color: var(--coral); }
 .intro, .section-copy, .service-highlight p:not(.eyebrow) { margin-top: 1.2rem; line-height: 1.55; }
 .intro { max-width: 33rem; font-size: 1.12rem; }
 .button { display: inline-flex; gap: .75rem; align-items: center; justify-content: center; margin-top: 1.4rem; padding: .8rem 1.25rem; min-height: 46px; border-radius: 999px; background: var(--burgundy); color: #fff; text-decoration: none; font-weight: 650; }
 .button[hidden] { display: none; }
-.hero .button { background: var(--coral); color: var(--ink); }
+.button:hover { background: var(--burgundy-hover); }
 .hero-layout { display: grid; gap: clamp(1.5rem, 4vw, 2.8rem); }
-.hero-photo { background: #101113; border: 1px solid #fffaf02b; border-radius: 1.1rem; overflow: hidden; color: var(--paper); }
+.hero-photo { background: #181412; border: 1px solid #fffaf037; border-radius: 1.1rem; overflow: hidden; color: var(--paper); }
 .hero-photo img { display: block; width: 100%; height: auto; }
 .service-highlight img, .evidence img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .hero-photo figcaption, .service-highlight figcaption { padding: .65rem .95rem; font-size: .75rem; }
-.principle { background: var(--burgundy); color: var(--paper); padding-block: 1.1rem; font: italic clamp(1.15rem, 3vw, 1.85rem) Georgia, serif; }
+.principle { background: var(--burgundy); color: var(--paper); padding-block: 1.1rem; font: italic clamp(1.45rem, 3vw, 2.2rem) "Instrument Serif", Georgia, serif; }
 .section { padding-block: clamp(2.8rem, 6vw, 5.5rem); }
 .service-highlight { grid-template-columns: .8fr 1.2fr; border-bottom: 1px solid var(--line); }
 .service-highlight figure { background: #e9e3d8; border-radius: 1rem; overflow: hidden; }
@@ -69,18 +78,18 @@ em { font-family: Georgia, serif; font-weight: 400; color: var(--burgundy); }
 .evidence p { margin-top: .55rem; line-height: 1.45; }
 .evidence a { font-weight: 700; }
 .fineprint { font-size: .84rem; line-height: 1.5; color: #514a42; }
-.scope { background: #eae4d9; }
+.scope { background: var(--ink); color: #fffaf0; border-top: .3rem solid var(--burgundy); }
 .scope-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, .43fr); gap: 1.25rem; margin-top: 1.65rem; align-items: start; }
 fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
-.measure, .summary { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); padding: 1.15rem; }
+.measure, .summary { border: 1px solid var(--line); border-radius: 1.25rem; background: var(--paper); color: var(--ink); padding: 1.15rem; }
+.measure:has(input:checked) { border-left: .25rem solid var(--burgundy); }
 .measure + .measure { margin-top: .65rem; }
-.measure:first-of-type { border-color: #aa756b; }
 .measure label { display: flex; align-items: start; gap: .7rem; cursor: pointer; }
 .measure input { accent-color: var(--burgundy); width: 1.2rem; height: 1.2rem; flex: none; margin: .12rem 0 0; }
 .measure-heading { display: flex; justify-content: space-between; gap: .55rem; flex: 1; align-items: start; }
 .time { white-space: nowrap; color: var(--burgundy); font-weight: 700; }
 .measure p, .measure > a { margin: .55rem 0 0 1.9rem; display: block; font-size: .92rem; line-height: 1.45; }
-.summary { position: sticky; top: 1rem; }
+.summary { position: sticky; top: 1rem; border-top: .25rem solid var(--burgundy); }
 .totals { line-height: 1.5; margin-block: .65rem 1rem; }
 .hours { font-size: 2.8rem; font-weight: 800; letter-spacing: -.07em; color: var(--burgundy); }
 #cost { font-weight: 750; }
@@ -102,7 +111,7 @@ fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
   margin-top: .35rem;
   padding: .18rem .55rem;
   border-radius: 999px;
-  background: #ede0d4;
+  background: #eedcdb;
   color: var(--burgundy);
   font-size: .75rem;
   font-weight: 650;
