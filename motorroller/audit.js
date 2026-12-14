@@ -1,0 +1,77 @@
+const measures = [
+  { title: "Abholung zu Hause als Kaufargument sichtbar machen", hours: 4, min: 3, max: 5, description: "Einen Servicehinweis direkt am Kaufbutton und auf beiden Anzeigen-Zielseiten platzieren. Die Kurzinfo erklärt Abholung, Werkstattprüfung mit Kostenvoranschlag und Rücklieferung. Fahrzeug, Standort und Kosten voranstellen, wo sie für die Buchung relevant sind.", evidence: "service-title" },
+  { title: "Google-Ads-Zielseiten für 45-km/h-Roller und E-Roller", hours: 7, min: 6, max: 8, description: "Zwei bestehende Kategorie-Einstiege auf die jeweilige Suchabsicht zuschneiden. Passende verfügbare Modelle, Preisrahmen und einen klaren Klick zur Auswahl direkt am Anfang zeigen.", evidence: "aktion" },
+  { title: "Mobile Fahrzeugauswahl vereinfachen", hours: 6, min: 5, max: 7, description: "Relevante Filter als Schnellwahl anbieten und Produktkarten einheitlich aufbauen. Preis, Verfügbarkeit und Fahrzeugdetails sollen beim Vergleich leicht erfassbar sein.", evidence: "modelle" },
+  { title: "Kaufentscheidung auf der Produktseite erleichtern", hours: 6, min: 5, max: 7, description: "Lieferzeit, Lieferumfang und Finanzierung am Kaufbereich verständlich zusammenfassen. Beratung als Alternative für Interessenten mit Rückfragen anbieten.", evidence: "service" },
+  { title: "Mobile Ladezeit messen und verbessern", hours: 6, min: 5, max: 7, description: "Start-, Kategorie- und Produktseite mobil messen. Je nach Befund den ersten sichtbaren Banner priorisieren, weitere Bilder verzögert laden und Bildgrößen optimieren. Vorher und nachher vergleichen.", evidence: "aktion" },
+  { title: "Google-Ads-Käufe und Beratungsanfragen sauber messen", hours: 8, min: 7, max: 9, description: "Bestehende GA4- und Google-Ads-Einrichtung prüfen, Kaufwert und Transaktions-ID testen und doppelte Käufe vermeiden. Beratungsanfragen separat erfassen und Consent-Signale prüfen." },
+  { title: "Kampagnen und Produktdaten auf Kaufabsicht ausrichten", hours: 6, min: 5, max: 7, description: "Suchbegriffe und Zielseiten für beide Segmente abstimmen. Preis und Verfügbarkeit im Produktfeed stichprobenartig prüfen. Shopping erst nach Prüfung der Eignung und des Feeds einplanen." },
+  { title: "Startklar machen und Ergebnisse auswerten", hours: 3, min: 3, max: 4, description: "Die ausgewählten Änderungen mobil prüfen. Für den ersten Vergleich Käufe, Kaufwert, Kosten pro Kauf und Beratungsanfragen festhalten. Den Auswertungszeitpunkt nach Datenmenge planen." },
+];
+
+const list = document.querySelector("#measures");
+const email = document.querySelector("#email");
+const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+
+const checkboxes = measures.map((measure, index) => {
+  const row = document.createElement("div");
+  row.className = "measure";
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.checked = true;
+  input.setAttribute("aria-describedby", `measure-${index}`);
+  const heading = document.createElement("span");
+  heading.className = "measure-heading";
+  const title = document.createElement("strong");
+  title.textContent = measure.title;
+  const time = document.createElement("span");
+  time.className = "time";
+  time.textContent = `${measure.hours} Std.`;
+  heading.append(title, time);
+  label.append(input, heading);
+  const description = document.createElement("p");
+  description.id = `measure-${index}`;
+  description.textContent = measure.description;
+  row.append(label, description);
+  if (measure.evidence) {
+    const link = document.createElement("a");
+    link.href = `#${measure.evidence}`;
+    link.textContent = "Shop-Ausschnitt ansehen";
+    row.append(link);
+  }
+  input.addEventListener("change", update);
+  list.append(row);
+  return input;
+});
+
+function update() {
+  const selected = measures.filter((_, index) => checkboxes[index].checked);
+  const sum = (field) => selected.reduce((total, item) => total + item[field], 0);
+  const hours = sum("hours");
+  const range = `${sum("min")}–${sum("max")} Std.`;
+  const price = `${euro.format(hours * 80)} netto`;
+  document.querySelector("#hours").textContent = `${hours} Std.`;
+  document.querySelector("#range").textContent = hours ? `Planungsspanne ${range}` : "Keine Maßnahmen ausgewählt";
+  document.querySelector("#cost").textContent = price;
+  document.querySelector("#count").textContent = `${selected.length} von ${measures.length} Maßnahmen ausgewählt`;
+  email.hidden = !hours;
+  if (!hours) return;
+  const excluded = measures.filter((_, index) => !checkboxes[index].checked);
+  const body = [
+    "Hallo CM Marketing,",
+    "",
+    "wir möchten diese Maßnahmen für Motorroller.de besprechen:",
+    ...selected.map(({ title, hours }) => `- ${title} (${hours} Std.)`),
+    "",
+    `Geschätzt: ${hours} Std. (${range}), ${price}.`,
+    ...(excluded.length ? ["", "Abgewählt:", ...excluded.map(({ title }) => `- ${title}`)] : []),
+  ].join("\r\n");
+  email.href = `mailto:info@marketing-cm.at?subject=${encodeURIComponent("Motorroller.de – Website-Optimierung")}&body=${encodeURIComponent(body)}`;
+}
+
+document.querySelector("#reset").addEventListener("click", () => {
+  checkboxes.forEach((checkbox) => { checkbox.checked = true; });
+  update();
+});
+update();
