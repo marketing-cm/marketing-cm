@@ -126,3 +126,8 @@ fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 @media (max-width: 720px) {
   .quiz-steps { grid-template-columns: 1fr; gap: .25rem; }
 }
+.category-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .55rem 1rem; margin-top: 1rem; }
+.category-options legend { margin-bottom: .65rem; font-size: .9rem; font-weight: 650; }
+.category-options label { font-size: .9rem; }
+.measure:has(.category-options) > p { margin-left: 0; }
+.measure-heading { flex-wrap: wrap; }
