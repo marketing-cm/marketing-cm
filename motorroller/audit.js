@@ -8,6 +8,7 @@ const measures = [
   { title: "Kampagnen und Produktdaten auf Kaufabsicht ausrichten", hours: 6, min: 5, max: 7, description: "Suchbegriffe und Zielseiten für beide Segmente abstimmen. Preis und Verfügbarkeit im Produktfeed stichprobenartig prüfen. Shopping erst nach Prüfung der Eignung und des Feeds einplanen." },
   { title: "Startklar machen und Ergebnisse auswerten", hours: 3, min: 3, max: 4, description: "Die ausgewählten Änderungen mobil prüfen. Für den ersten Vergleich Käufe, Kaufwert, Kosten pro Kauf und Beratungsanfragen festhalten. Den Auswertungszeitpunkt nach Datenmenge planen." },
   { title: "Bestehendes Design und Bilder modernisieren", hours: 12, min: 12, max: 12, optional: true, description: "Das bestehende Shopdesign mit frischer Typografie, mehr Freiraum und einheitlicher Bildsprache weiterentwickeln. Vorhandene Bilder für die zentralen Anzeigen-Zielseiten und das Produktseiten-Template aufbereiten. Logo und Wiedererkennung bleiben erhalten." },
+  { title: "Beratungsquiz mit persönlichen Fahrzeugempfehlungen entwickeln", hours: 20, min: 16, max: 24, optional: true, description: "Fragen, Antwortlogik und eine mobile Ergebnisansicht entwickeln. Antworten mit vorhandenen Shopdaten wie Fahrzeugtyp, Geschwindigkeit, Farbe, Preis und Verfügbarkeit abgleichen. Kalkuliert für eine erste Version mit nutzbaren Produktmerkmalen im bestehenden Shop.", evidence: "beratung" },
 ];
 
 const list = document.querySelector("#measures");
@@ -44,7 +45,7 @@ const checkboxes = measures.map((measure, index) => {
   if (measure.evidence) {
     const link = document.createElement("a");
     link.href = `#${measure.evidence}`;
-    link.textContent = "Shop-Ausschnitt ansehen";
+    link.textContent = measure.evidence === "beratung" ? "Ablauf des Beratungsquiz ansehen" : "Shop-Ausschnitt ansehen";
     row.append(link);
   }
   input.addEventListener("change", update);
