@@ -7,6 +7,7 @@ const measures = [
   { title: "Google-Ads-Käufe und Beratungsanfragen sauber messen", hours: 8, min: 7, max: 9, description: "Bestehende GA4- und Google-Ads-Einrichtung prüfen, Kaufwert und Transaktions-ID testen und doppelte Käufe vermeiden. Beratungsanfragen separat erfassen und Consent-Signale prüfen." },
   { title: "Kampagnen und Produktdaten auf Kaufabsicht ausrichten", hours: 6, min: 5, max: 7, description: "Suchbegriffe und Zielseiten für beide Segmente abstimmen. Preis und Verfügbarkeit im Produktfeed stichprobenartig prüfen. Shopping erst nach Prüfung der Eignung und des Feeds einplanen." },
   { title: "Startklar machen und Ergebnisse auswerten", hours: 3, min: 3, max: 4, description: "Die ausgewählten Änderungen mobil prüfen. Für den ersten Vergleich Käufe, Kaufwert, Kosten pro Kauf und Beratungsanfragen festhalten. Den Auswertungszeitpunkt nach Datenmenge planen." },
+  { title: "Bestehendes Design und Bilder modernisieren", hours: 12, min: 12, max: 12, optional: true, description: "Das bestehende Shopdesign mit frischer Typografie, mehr Freiraum und einheitlicher Bildsprache weiterentwickeln. Vorhandene Bilder für die zentralen Anzeigen-Zielseiten und das Produktseiten-Template aufbereiten. Logo und Wiedererkennung bleiben erhalten." },
 ];
 
 const list = document.querySelector("#measures");
@@ -19,12 +20,18 @@ const checkboxes = measures.map((measure, index) => {
   const label = document.createElement("label");
   const input = document.createElement("input");
   input.type = "checkbox";
-  input.checked = true;
+  input.checked = !measure.optional;
   input.setAttribute("aria-describedby", `measure-${index}`);
   const heading = document.createElement("span");
   heading.className = "measure-heading";
   const title = document.createElement("strong");
   title.textContent = measure.title;
+  if (measure.optional) {
+    const badge = document.createElement("span");
+    badge.className = "option-badge";
+    badge.textContent = "Optional · empfohlen";
+    title.append(badge);
+  }
   const time = document.createElement("span");
   time.className = "time";
   time.textContent = `${measure.hours} Std.`;
@@ -71,7 +78,7 @@ function update() {
 }
 
 document.querySelector("#reset").addEventListener("click", () => {
-  checkboxes.forEach((checkbox) => { checkbox.checked = true; });
+  checkboxes.forEach((checkbox, index) => { checkbox.checked = !measures[index].optional; });
   update();
 });
 update();

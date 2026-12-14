@@ -85,3 +85,15 @@ fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
   .header-link { font-size: .78rem; }
   .top img { width: 105px; }
 }
+
+.option-badge {
+  display: block;
+  width: fit-content;
+  margin-top: .35rem;
+  padding: .18rem .55rem;
+  border-radius: 999px;
+  background: #ede0d4;
+  color: var(--burgundy);
+  font-size: .75rem;
+  font-weight: 650;
+}
