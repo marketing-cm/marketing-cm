@@ -4,7 +4,7 @@ const measures = [
     title: "Google Ads Zielseiten einrichten",
     hours: 3,
     description: "Überschrift, Angebot und Handlungsaufforderung jeder Zielseite greifen die Sprache der Google-Anzeige auf. Wer zum Beispiel auf „45-km/h-Roller mit fahrbereiter Lieferung“ klickt, findet direkt passende Modelle und dieselbe Lieferinformation wieder.",
-    categories: ["25-km/h-Roller", "45-km/h-Roller", "125-ccm-Roller", "300-ccm-Roller", "E-Roller", "Motorräder", "Drei- und Vierradroller", "Kabinenroller", "Quad / ATV", "E-Tretroller", "E-Bikes"],
+    categories: ["25-km/h-Roller", "45-km/h-Roller", "125-ccm-Roller", "300-ccm-Roller", "E-Roller", "Motorräder", "Drei- und Vierradroller", "Kabinenroller", "Quad / ATV", "E-Tretroller", "E-Bikes", "Aktuelle Aktion(en)"],
   },
   { title: "Mobile Fahrzeugauswahl vereinfachen", hours: 3, min: 3, max: 3, description: "Relevante Filter als Schnellwahl anbieten und Produktkarten einheitlich aufbauen. Preis, Verfügbarkeit und Fahrzeugdetails sollen beim Vergleich leicht erfassbar sein.", evidence: "modelle" },
   { title: "Kaufentscheidung auf der Produktseite erleichtern", hours: 6, min: 5, max: 7, description: "Lieferzeit, Lieferumfang und Finanzierung am Kaufbereich verständlich zusammenfassen. Beratung als Alternative für Interessenten mit Rückfragen anbieten.", evidence: "service" },
@@ -50,7 +50,7 @@ const checkboxes = measures.map((measure, index) => {
     const group = document.createElement("fieldset");
     group.className = "category-options";
     const legend = document.createElement("legend");
-    legend.textContent = "Für welche Fahrzeugkategorien möchtet ihr werben?";
+    legend.textContent = "Für welche Kategorien oder Aktionen möchtet ihr werben?";
     group.append(legend);
     for (const category of measure.categories) {
       const option = document.createElement("label");
@@ -63,7 +63,9 @@ const checkboxes = measures.map((measure, index) => {
       group.append(option);
       categoryCheckboxes.push({ category, checkbox });
     }
-    row.append(heading, description, group);
+    const promotion = document.createElement("p");
+    promotion.textContent = "Für aktuelle Aktionen kann eine eigene Google-Anzeige mit passender Aktionsseite eingerichtet werden. Beispiel: Die Anzeige kündigt 100 € Rabatt auf ausgewählte Modelle an und verlinkt direkt zur Übersicht der teilnehmenden Fahrzeuge. Für jede weitere Aktion lässt sich derselbe Aufbau mit dem neuen Angebot wiederverwenden.";
+    row.append(heading, description, group, promotion);
     list.append(row);
     return null;
   }
