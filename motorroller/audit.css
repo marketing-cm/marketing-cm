@@ -131,3 +131,9 @@ fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 .category-options label { font-size: .9rem; }
 .measure:has(.category-options) > p { margin-left: 0; }
 .measure-heading { flex-wrap: wrap; }
+
+.good-to-know { border-top: 1px solid var(--line); }
+.good-to-know-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin-top: 1.65rem; }
+.good-to-know article { border: 1px solid var(--line); border-top: .25rem solid var(--burgundy); border-radius: 1rem; background: #fffaf1; padding: 1.25rem; }
+.good-to-know h3 { color: var(--burgundy); }
+.good-to-know p { margin-top: .65rem; line-height: 1.55; }
