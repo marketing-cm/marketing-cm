@@ -50,8 +50,8 @@ em { font-family: Georgia, serif; font-weight: 400; color: var(--burgundy); }
 .button[hidden] { display: none; }
 .hero .button { background: var(--coral); color: var(--ink); }
 .hero-photo { background: #e7e1d5; border-radius: 1.1rem; overflow: hidden; color: var(--ink); }
-.hero-photo img, .service-highlight img, .evidence img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.hero-photo img { object-position: center 57%; }
+.hero-photo img { display: block; width: 100%; height: auto; }
+.service-highlight img, .evidence img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .hero-photo figcaption, .service-highlight figcaption { padding: .65rem .95rem; font-size: .75rem; }
 .principle { background: var(--burgundy); color: var(--paper); padding-block: 1.1rem; font: italic clamp(1.15rem, 3vw, 1.85rem) Georgia, serif; }
 .section { padding-block: clamp(2.8rem, 6vw, 5.5rem); }
