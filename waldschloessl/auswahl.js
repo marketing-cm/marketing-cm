@@ -13,7 +13,7 @@ function updateSelection() {
   if (!onsite) instagram.checked = false;
 
   const options = [
-    { selected: true, label: 'Website mit allen Zimmern und Ferienwohnungen', amount: 2880 },
+    { selected: true, label: 'Website mit allen Zimmern und Ferienwohnungen', amount: 1990 },
     { selected: onsite, label: 'Fototermin inkl. Bildern und Anfahrt', amount: 660 },
     { selected: !onsite, label: 'Sie liefern die Zimmerfotos', amount: 0 },
     { selected: booking.checked, label: 'WORKLEX Direktbuchung · Einbindung', amount: 390 },
