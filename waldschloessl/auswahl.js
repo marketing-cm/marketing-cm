@@ -3,7 +3,6 @@ const { booking, app, photos, seo, instagram, facebook } = form.elements;
 const summary = document.querySelector('#selected-options');
 const price = document.querySelector('#project-price');
 const payment = document.querySelector('#payment-options');
-const appPrice = document.querySelector('#app-price');
 const email = document.querySelector('#selection-email');
 const format = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 0 });
 const euros = (amount) => format.format(amount) + ' €';
@@ -18,7 +17,7 @@ function updateSelection() {
     { selected: onsite, label: 'Fototermin inkl. Bildern und Anfahrt', amount: 660 },
     { selected: !onsite, label: 'Sie liefern die Zimmerfotos', amount: 0 },
     { selected: booking.checked, label: 'WORKLEX Direktbuchung · Einbindung', amount: 390 },
-    { selected: app.checked, label: 'WORKLEX Web-App · separates Angebot', amount: 0 },
+    { selected: app.checked, label: 'WORKLEX Web-App', amount: 1200 },
     { selected: seo.checked, label: 'Google-Grundpaket (SEO)', amount: 290 },
     { selected: instagram.checked, label: 'Instagram · Ersteinrichtung', amount: 880 },
     { selected: facebook.checked, label: 'Facebook · Einmalige Einrichtung', amount: 240 },
@@ -38,7 +37,6 @@ function updateSelection() {
   }));
   price.textContent = euros(total) + ' netto';
   payment.textContent = paymentText;
-  appPrice.hidden = !app.checked;
 
   const subject = 'Waldschlössl – Projektvorschlag';
   const body = [
