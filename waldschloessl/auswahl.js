@@ -1,24 +1,44 @@
 const form = document.querySelector('#project-options');
-const { booking, app, photos } = form.elements;
+const { booking, app, photos, seo, instagram, facebook } = form.elements;
 const summary = document.querySelector('#selected-options');
-const price = document.querySelector('#photo-price');
+const price = document.querySelector('#project-price');
+const payment = document.querySelector('#payment-options');
+const appPrice = document.querySelector('#app-price');
 const email = document.querySelector('#selection-email');
+const format = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 0 });
+const euros = (amount) => format.format(amount) + ' €';
 
 function updateSelection() {
   const onsite = photos.value === 'onsite';
-  const lines = [
-    'Neue Website mit Zimmerübersicht und Kulturbereich',
-    onsite ? 'Fototermin vor Ort inklusive Bildern und Anfahrt' : 'Sie liefern die Zimmerfotos',
-  ];
-  if (booking.checked) lines.push('WORKLEX Direktbuchung');
-  if (app.checked) lines.push('WORKLEX Web-App für die Kalenderverwaltung');
+  instagram.disabled = !onsite;
+  if (!onsite) instagram.checked = false;
+
+  const options = [
+    { selected: true, label: 'Website mit bis zu fünf Unterseiten', amount: 1990 },
+    { selected: onsite, label: 'Fototermin inkl. Bildern und Anfahrt', amount: 660 },
+    { selected: !onsite, label: 'Sie liefern die Zimmerfotos', amount: 0 },
+    { selected: booking.checked, label: 'WORKLEX Direktbuchung · Einbindung', amount: 390 },
+    { selected: app.checked, label: 'WORKLEX Web-App · separates Angebot', amount: 0 },
+    { selected: seo.checked, label: 'Google-Grundpaket (SEO)', amount: 290 },
+    { selected: instagram.checked, label: 'Instagram · Ersteinrichtung', amount: 880 },
+    { selected: facebook.checked, label: 'Facebook · Einmalige Einrichtung', amount: 240 },
+  ].filter((option) => option.selected);
+
+  const lines = options.map(({ label, amount }) => amount ? label + ' · ' + euros(amount) : label);
+  const total = options.reduce((sum, option) => sum + option.amount, 0);
+  const deposit = Math.round(total / 2);
+  const discountPrice = Math.round(total * 0.97);
+  const paymentText = euros(deposit) + ' Anzahlung und ' + euros(total - deposit) +
+    ' Restzahlung oder ' + euros(discountPrice) + ' bei Gesamtzahlung mit 3 % Skonto (jeweils netto).';
 
   summary.replaceChildren(...lines.map((line) => {
     const item = document.createElement('li');
     item.textContent = line;
     return item;
   }));
-  price.textContent = onsite ? '+660 € Fotoaufpreis' : '0 € Fotoaufpreis';
+  price.textContent = euros(total) + ' netto';
+  payment.textContent = paymentText;
+  appPrice.hidden = !app.checked;
 
   const subject = 'Waldschlössl – Projektvorschlag';
   const body = [
@@ -28,7 +48,8 @@ function updateSelection() {
     '',
     ...lines.map((line) => '- ' + line),
     '',
-    price.textContent,
+    'Zwischensumme der bezifferten Leistungen: ' + price.textContent,
+    paymentText,
     '',
     'Freundliche Grüße',
   ].join('\n');
