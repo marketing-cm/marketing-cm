@@ -31,6 +31,10 @@
     {
       "source": "/casadacalma",
       "destination": "/casadacalma/index.html"
+    },
+    {
+      "source": "/casadacalma-konzept",
+      "destination": "/casadacalma-konzept/index.html"
     }
   ]
 }
