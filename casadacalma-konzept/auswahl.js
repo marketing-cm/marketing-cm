@@ -1,5 +1,5 @@
 const form = document.querySelector('#project-options');
-const { booking, app, seo, instagram, facebook } = form.elements;
+const { onsite, booking, app, seo, instagram, facebook } = form.elements;
 const summary = document.querySelector('#selected-options');
 const price = document.querySelector('#project-price');
 const payment = document.querySelector('#payment-options');
@@ -10,6 +10,7 @@ const euros = (amount) => format.format(amount) + ' €';
 function updateSelection() {
   const options = [
     { selected: true, label: 'Website für Yoga-Retreats und Urlaub', amount: 2880 },
+    { selected: onsite.checked, label: 'Fototermin vor Ort (zzgl. Reisekosten nach Portugal)', amount: 660 },
     { selected: booking.checked, label: 'WORKLEX Direktbuchung · Einbindung', amount: 390 },
     { selected: app.checked, label: 'WORKLEX Web-App', amount: 1200 },
     { selected: seo.checked, label: 'Google-Grundpaket (SEO)', amount: 290 },
@@ -30,7 +31,7 @@ function updateSelection() {
     return item;
   }));
   price.textContent = euros(total) + ' netto';
-  payment.textContent = paymentText;
+  payment.textContent = paymentText + (onsite.checked ? ' Reisekosten nach Portugal sind in der Summe nicht enthalten.' : '');
 
   const subject = 'Casa da Calma – Projektvorschlag';
   const body = [
