@@ -23,6 +23,10 @@
     {
       "source": "/api/project-upload",
       "destination": "https://marketing-cm-update-checkout.vercel.app/api/project-upload"
+    },
+    {
+      "source": "/waldschloessl",
+      "destination": "/waldschloessl/index.html"
     }
   ]
 }
