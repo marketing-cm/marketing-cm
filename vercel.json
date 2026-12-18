@@ -27,6 +27,10 @@
     {
       "source": "/waldschloessl",
       "destination": "/waldschloessl/index.html"
+    },
+    {
+      "source": "/casadacalma",
+      "destination": "/casadacalma/index.html"
     }
   ]
 }
