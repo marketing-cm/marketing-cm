@@ -1,5 +1,5 @@
 const form = document.querySelector('#project-options');
-const { booking, app, photos, seo, instagram, facebook } = form.elements;
+const { booking, app, seo, instagram, facebook } = form.elements;
 const summary = document.querySelector('#selected-options');
 const price = document.querySelector('#project-price');
 const payment = document.querySelector('#payment-options');
@@ -8,18 +8,12 @@ const format = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 0 });
 const euros = (amount) => format.format(amount) + ' €';
 
 function updateSelection() {
-  const onsite = photos.value === 'onsite';
-  instagram.disabled = !onsite;
-  if (!onsite) instagram.checked = false;
-
   const options = [
-    { selected: true, label: 'Website für Yoga-Retreats und Urlaub', amount: 1990 },
-    { selected: onsite, label: 'Fototermin zzgl. Reisekosten', amount: 660 },
-    { selected: !onsite, label: 'Sie liefern Fotos und Video', amount: 0 },
+    { selected: true, label: 'Website für Yoga-Retreats und Urlaub', amount: 2880 },
     { selected: booking.checked, label: 'WORKLEX Direktbuchung · Einbindung', amount: 390 },
     { selected: app.checked, label: 'WORKLEX Web-App', amount: 1200 },
     { selected: seo.checked, label: 'Google-Grundpaket (SEO)', amount: 290 },
-    { selected: instagram.checked, label: 'Instagram · Ersteinrichtung', amount: 880 },
+    { selected: instagram.checked, label: 'Instagram · Ersteinrichtung (Sie liefern die Fotos)', amount: 240 },
     { selected: facebook.checked, label: 'Facebook · Einmalige Einrichtung', amount: 240 },
   ].filter((option) => option.selected);
 
