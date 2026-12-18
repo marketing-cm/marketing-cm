@@ -45,6 +45,17 @@ nav .nav-cta{padding:.35rem .7rem;border:1px solid #e5cc9875;border-radius:4px;c
 }
 .property-logo{display:block;width:min(100%, 490px);height:auto;margin-block:1.55rem 1.15rem;filter:brightness(0) invert(1) drop-shadow(0 2px 6px #12261f88)}
 @media(max-width:680px){.property-logo{max-width:390px;margin-block:1.2rem 1rem}}
+.teaser-section{padding:clamp(2rem,4vw,3.5rem) 0;background:#f7f5ee}
+.teaser{margin-inline:auto;margin-block:0}
+.teaser-art{position:relative;display:grid;grid-template-columns:1fr auto;align-items:start;gap:1rem;isolation:isolate;overflow:hidden;aspect-ratio:2.55;background:#20382e;border-radius:12px;padding:clamp(.65rem,3vw,2.4rem);box-shadow:0 12px 30px #172d2522}
+.teaser-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:-2}
+.teaser-art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0d241dd9 0%,#0d241d50 28%,transparent 68%)}
+.teaser-mark{display:block;width:clamp(112px,28vw,355px);height:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 6px #0e211b99)}
+.teaser-badge{display:flex;flex-direction:column;justify-content:center;align-items:center;width:clamp(105px,17vw,184px);aspect-ratio:1;border-radius:50%;border:2px solid #f3dbad;background:#143d30;color:#fff4db;text-align:center;line-height:1.04;padding:.55rem;box-shadow:0 5px 16px #081e17a0}
+.teaser-badge span{font-size:clamp(.755rem,1.35vw,1.05rem);font-weight:650}
+.teaser-badge strong{font:700 clamp(1.7rem,5vw,3.85rem)/1.02 Georgia,serif}
+.teaser figcaption{margin-top:.55rem;font-size:.875rem;color:#436050}
+@media(max-width:680px){.teaser-art{aspect-ratio:1.6;border-radius:8px}.teaser-mark{width:clamp(110px,35vw,210px)}}
 </style>
 </head>
 <body>
@@ -59,8 +70,18 @@ nav .nav-cta{padding:.35rem .7rem;border:1px solid #e5cc9875;border-radius:4px;c
     <p class="eyebrow">Website-Konzept · Finkenstein am Faaker See</p>
     <h1 id="titel"><img class="property-logo" src="/waldschloessl/logo.svg" width="756" height="236" alt="Waldschlößl – Wortbildmarke mit Kronen und vier Sternen"></h1>
     <p>Zwischen Faaker See und Aichwaldsee. Zeit für Ruhe, Kärntner Gastlichkeit und Kultur vor der Haustür.</p>
-    <div class="hero-actions"><a class="button" href="#zimmer">Entwurf ansehen</a><a href="#auswahl">Projekt zusammenstellen</a></div>
+    <div class="hero-actions"><a class="button" href="#startseiten-entwurf">Entwurf ansehen</a><a href="#auswahl">Projekt zusammenstellen</a></div>
   </div>
+</section>
+<section class="teaser-section" id="startseiten-entwurf" aria-labelledby="teaser-caption">
+  <figure class="wrap teaser">
+    <div class="teaser-art">
+      <img class="teaser-photo" src="/waldschloessl/gebaeude-teaser.webp" alt="Außenansicht des Waldschlössl mit Balkonen, roten Geranien und Blick auf die Terrasse">
+      <img class="teaser-mark" src="/waldschloessl/logo.svg" width="756" height="236" alt="Waldschlößl">
+      <div class="teaser-badge"><span>Jetzt direkt buchen und</span><strong>10&nbsp;%</strong><span>sparen</span></div>
+    </div>
+    <figcaption id="teaser-caption">Gestaltungsvorschlag für die Startseite</figcaption>
+  </figure>
 </section>
 <section class="culture" id="kultur"><div class="wrap split"><div><p class="eyebrow">Kultur und Gastlichkeit</p><h2>Ein Urlaub unter Freunden</h2></div><div><p>Die neue Website erzählt, was einen Aufenthalt im Waldschlössl ausmacht. Die Karawanken bilden die Kulisse, zwei Seen laden zum Abschalten ein und das Kulturhaus Latschach liegt nur wenige Gehminuten entfernt. Auch die Kulturarena Finkenstein ist ganz in der Nähe.</p><p>Große Bilder, Waldgrün und warme Naturtöne geben dem Auftritt einen ruhigen, persönlichen Charakter. Ein eigener Bereich verbindet Ausflugsziele, Kultur und die Empfehlungen Ihrer Gastgeber.</p><a href="https://www.waldschloessl.com/">Waldschlössl heute ansehen</a></div></div></section>
 <section class="rooms" id="zimmer"><div class="wrap"><p class="eyebrow">Website und Fotografie</p><h2>Jedes Zimmer auf einen Blick</h2><p>Auf der neuen Website erhält jedes Doppelzimmer und jede Ferienwohnung eine eigene Vorstellung mit Fotogalerie, Ausstattung, Größe und Belegung. Gäste können vergleichen und direkt von der Unterkunft zur Buchung wechseln.</p>
