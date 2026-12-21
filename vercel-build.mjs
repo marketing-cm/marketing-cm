@@ -16,5 +16,3 @@ const teamPage = motorrollerOffer.replace(/<!-- offer-only -->[\s\S]*?<!-- \/off
 mkdirSync("public/mottorrollerinfo", { recursive: true });
 writeFileSync("public/mottorrollerinfo/index.html", teamPage);
 
-mkdirSync("public/anwaltsgeschichten", { recursive: true });
-writeFileSync("public/anwaltsgeschichten/index.html", readFileSync("anwaltsgeschichten.html", "utf8"));
