@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ein höchstpersönliches Exklusivangebot für Herrn Rechtsanwalt Soeren. First Charge 3.333 Euro.">
+<title>Anwaltsgeschichten · Exklusivangebot für Soeren</title>
+<style>
+
+:root {
+  color-scheme: light;
+  --ink: #171814;
+  --paper: #f6f4ed;
+  --burgundy: #741e25;
+  --burgundy-hover: #942f36;
+  --coral: #e58a7c;
+  --line: #d7d0c3;
+  font-family: Geist, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body, figure, p { margin: 0; }
+a { color: var(--burgundy); text-underline-offset: .21em; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #aa4d4a; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.top { background: var(--ink); color: #fffaf0; }
+.top-inner, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; }
+.top-inner { min-height: 5.2rem; padding-block: 0; }
+.brand { display: inline-flex; align-items: center; mix-blend-mode: screen; }
+.brand img { display: block; width: clamp(7.5rem, 13vw, 9rem); height: auto; }
+.header-link {
+  color: inherit;
+  border: 1px solid #ffffff5c;
+  border-radius: 2rem;
+  padding: .65rem 1.15rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+.header-link:hover { border-color: var(--coral); color: var(--coral); }
+.hero { background: linear-gradient(115deg, #211211 25%, #37191c 100%); color: #fffaf0; border-bottom: .3rem solid var(--burgundy); padding-block: clamp(2.6rem, 6vw, 5rem); }
+.service-highlight { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(1.6rem, 6vw, 5rem); }
+.eyebrow { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--burgundy); margin-bottom: .85rem; }
+.hero .eyebrow { display: flex; align-items: center; gap: .75rem; color: inherit; }
+.hero .eyebrow::before { content: ""; flex: 0 0 1.5rem; height: 2px; background: var(--coral); }
+h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -.055em; }
+h1 { font-size: clamp(2.7rem, 7vw, 6rem); font-weight: 800; letter-spacing: -.075em; }
+h2 { font-size: clamp(2.25rem, 5vw, 4.35rem); }
+h3 { font-size: 1.55rem; }
+em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--burgundy); }
+.hero em, .scope h2 em, .scope .eyebrow { color: var(--coral); }
+.intro, .section-copy, .service-highlight p:not(.eyebrow) { margin-top: 1.2rem; line-height: 1.55; }
+.intro { max-width: 33rem; font-size: 1.12rem; }
+.button { display: inline-flex; gap: .75rem; align-items: center; justify-content: center; margin-top: 1.4rem; padding: .8rem 1.25rem; min-height: 46px; border-radius: 999px; background: var(--burgundy); color: #fff; text-decoration: none; font-weight: 650; }
+.button[hidden] { display: none; }
+.button:hover { background: var(--burgundy-hover); }
+.hero-layout { display: grid; gap: clamp(1.5rem, 4vw, 2.8rem); }
+.hero-photo { background: #181412; border: 1px solid #fffaf037; border-radius: 1.1rem; overflow: hidden; color: var(--paper); }
+.hero-photo img { display: block; width: 100%; height: auto; }
+.service-highlight img, .evidence img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-photo figcaption, .service-highlight figcaption { padding: .65rem .95rem; font-size: .75rem; }
+.principle { background: var(--burgundy); color: var(--paper); padding-block: 1.1rem; font: italic clamp(1.45rem, 3vw, 2.2rem) "Instrument Serif", Georgia, serif; }
+.section { padding-block: clamp(2.8rem, 6vw, 5.5rem); }
+.service-highlight { grid-template-columns: .8fr 1.2fr; border-bottom: 1px solid var(--line); }
+.service-highlight figure { background: #e9e3d8; border-radius: 1rem; overflow: hidden; }
+.service-highlight img { object-fit: contain; background: #eee9df; }
+.service-highlight a { display: inline-block; margin-top: .9rem; font-weight: 650; }
+.section-copy { max-width: 47rem; }
+.evidence { margin-block: 1.65rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.evidence figure { background: #fffaf1; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+.evidence img { aspect-ratio: 16 / 9; background: #eee9df; }
+.evidence img.product { object-fit: contain; }
+.evidence figcaption { padding: 1rem; }
+.evidence p { margin-top: .55rem; line-height: 1.45; }
+.evidence a { font-weight: 700; }
+.fineprint { font-size: .84rem; line-height: 1.5; color: #514a42; }
+.scope { background: var(--ink); color: #fffaf0; border-top: .3rem solid var(--burgundy); }
+.scope-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, .43fr); gap: 1.25rem; margin-top: 1.65rem; align-items: start; }
+fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.measure, .summary { border: 1px solid var(--line); border-radius: 1.25rem; background: var(--paper); color: var(--ink); padding: 1.15rem; }
+.measure:has(input:checked) { border-left: .25rem solid var(--burgundy); }
+.measure + .measure { margin-top: .65rem; }
+.measure label { display: flex; align-items: start; gap: .7rem; cursor: pointer; }
+.measure input { accent-color: var(--burgundy); width: 1.2rem; height: 1.2rem; flex: none; margin: .12rem 0 0; }
+.measure-heading { display: flex; justify-content: space-between; gap: .55rem; flex: 1; align-items: start; }
+.time { white-space: nowrap; color: var(--burgundy); font-weight: 700; }
+.measure p, .measure > a { margin: .55rem 0 0 1.9rem; display: block; font-size: .92rem; line-height: 1.45; }
+.summary { position: sticky; top: 1rem; border-top: .25rem solid var(--burgundy); }
+.totals { line-height: 1.5; margin-block: .65rem 1rem; }
+.hours { font-size: 2.8rem; font-weight: 800; letter-spacing: -.07em; color: var(--burgundy); }
+#cost { font-weight: 750; }
+.reset { display: block; margin-top: .8rem; padding: .4rem 0; border: 0; background: transparent; color: var(--burgundy); font: inherit; text-decoration: underline; cursor: pointer; }
+.footer { font-size: .85rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px); }
+  .service-highlight, .evidence, .scope-grid { grid-template-columns: 1fr; }
+  .service-highlight figure { order: 1; }
+  .summary { position: static; }
+  .header-link { font-size: .78rem; padding-inline: .8rem; }
+  .brand img { width: 105px; }
+}
+
+.option-badge {
+  display: block;
+  width: fit-content;
+  margin-top: .35rem;
+  padding: .18rem .55rem;
+  border-radius: 999px;
+  background: #eedcdb;
+  color: var(--burgundy);
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.quiz-concept { border-top: 1px solid var(--line); }
+.quiz-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-inline-start: 1.5rem; margin-block: 1.6rem; }
+.quiz-steps li { padding: .8rem 1rem .8rem .35rem; line-height: 1.5; }
+.quiz-steps li::marker { color: var(--burgundy); font-weight: 750; }
+.quiz-steps p { margin-top: .5rem; }
+.quiz-concept > a { display: inline-block; margin-top: 1rem; font-weight: 650; }
+@media (max-width: 720px) {
+  .quiz-steps { grid-template-columns: 1fr; gap: .25rem; }
+}
+.category-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .55rem 1rem; margin-top: 1rem; }
+.category-options legend { margin-bottom: .65rem; font-size: .9rem; font-weight: 650; }
+.category-options label { font-size: .9rem; }
+.measure:has(.category-options) > p { margin-left: 0; }
+.measure-heading { flex-wrap: wrap; }
+
+.good-to-know { border-top: 1px solid var(--line); }
+.good-to-know-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin-top: 1.65rem; }
+.good-to-know article { border: 1px solid var(--line); border-top: .25rem solid var(--burgundy); border-radius: 1rem; background: #fffaf1; padding: 1.25rem; }
+.good-to-know h3 { color: var(--burgundy); }
+.good-to-know p { margin-top: .65rem; line-height: 1.55; }
+</style>
+<style>
+body{font-family:Geist,system-ui,sans-serif}.hero-layout{grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(2rem,5vw,5rem)}.hero h1{font-size:clamp(3.1rem,6.8vw,6.4rem)}.hero .button{border:0;cursor:pointer}.letter{position:relative;overflow:hidden;border:1px solid #ffffff36;border-radius:1.25rem;background:linear-gradient(140deg,#4d252a,#211616);padding:clamp(1.7rem,4vw,3rem);min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}.letter:before{content:'§';position:absolute;right:-.04em;bottom:-.3em;font:italic 260px Georgia,serif;color:#e58a7c13;pointer-events:none}.letter .eyebrow{color:#e58a7c}.letter blockquote{margin:0;font:italic clamp(2rem,3.8vw,3.5rem)/1.08 'Instrument Serif',Georgia,serif;color:#fff4e5;position:relative}.letter .sig{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:#e9b5a6}.principle{font-size:clamp(1.6rem,3.2vw,2.4rem)}.section{border-bottom:1px solid var(--line)}.section-copy{font-size:1.1rem}.section h2{max-width:850px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.8rem}.card{background:#fffaf1;border:1px solid var(--line);border-radius:1rem;padding:1.5rem}.card .number{font-size:.8rem;letter-spacing:.14em;color:var(--burgundy);font-weight:750;margin-bottom:1rem}.card h3{margin-bottom:.65rem}.card p,.terms p,.summary p{line-height:1.6}.terms{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.8rem}.terms article{border-top:2px solid var(--burgundy);padding-top:1rem}.terms p{margin-top:.7rem}.scope .section{border:0}.offer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:start}.summary{position:static}.price{font-size:clamp(3.2rem,6vw,5rem);font-weight:800;letter-spacing:-.07em;color:var(--burgundy);line-height:1.2}.summary .button{border:0;cursor:pointer;width:100%}.final-quote{font:italic clamp(2rem,4.5vw,4rem)/1.15 'Instrument Serif',Georgia,serif;letter-spacing:-.03em}.final-quote strong{font-family:Geist,system-ui,sans-serif;font-style:normal;font-weight:850;color:var(--burgundy)}.tax{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.fineprint{font-size:.84rem;line-height:1.55}.footer{flex-wrap:wrap}dialog{border:1px solid var(--line);border-radius:1rem;background:var(--paper);color:var(--ink);padding:2rem;width:min(460px,90%)}dialog::backdrop{background:#211211aa}dialog h2{font-size:2rem}dialog p{margin-top:1rem;line-height:1.55}dialog button{border:0;cursor:pointer}
+@media(max-width:720px){.hero-layout,.cards,.terms,.offer-grid{grid-template-columns:1fr}.letter{min-height:240px}.hero h1{font-size:clamp(3rem,12vw,4.6rem)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="/" aria-label="CM Marketing Startseite"><span style="font-size:1.55rem;font-weight:800;letter-spacing:-.06em;color:#fffaf0">CM Marketing</span></a><a class="header-link" href="#angebot">Zum Angebot ↗</a></div></header>
+<main>
+<section class="hero"><div class="wrap hero-layout">
+<div><p class="eyebrow">Exklusivangebot für Herrn Rechtsanwalt Soeren</p>
+<h1>Recht haben.<br><em>Näher kommen.</em></h1>
+<p class="intro">Eine höchstpersönliche Offerte für einen Mann mit scharfer Zunge, erstaunlicher Standfestigkeit und einem Verhandlungsgeschick, das den Wunsch nach eingehender Prüfung weckt.</p>
+<a class="button" href="#angebot">Angebot prüfen ↓</a></div>
+<aside class="letter"><p class="eyebrow">Vertrauliche Korrespondenz · S</p><blockquote>„In dieser Angelegenheit ist eine eingehende persönliche Prüfung ausdrücklich erwünscht.“</blockquote><p class="sig">Nur für den Empfänger bestimmt</p></aside>
+</div></section>
+<div class="principle"><div class="wrap">„Doppeldeutigkeiten gelten als vorsätzlich eingebracht.“</div></div>
+<section class="wrap section">
+<p class="eyebrow">Persönliche Vorbemerkung</p><h2>Sehr geehrter Herr Rechtsanwalt,</h2>
+<p class="section-copy">nach eingehender Prüfung Ihrer persönlichen Vorzüge bestehen erhebliche Zweifel an meiner bisherigen Unbefangenheit. Ihre Eloquenz, Ihre argumentative Standfestigkeit und Ihr bemerkenswertes Talent, selbst komplexe Sachverhalte auf den Punkt zu bringen, begründen ein gesteigertes Interesse an einer außergerichtlichen Einigung.</p>
+<p class="section-copy">Ich erlaube mir daher, Ihnen ein Angebot von ausgesucht persönlicher Natur zu unterbreiten. Die Angelegenheit verspricht geistige Reibung, diskrete Annäherung und eine Verhandlung, bei der die richtige Betonung entscheidend sein dürfte. Ich wäre ausgesprochen interessiert daran, wie Sie Ihre Position vertreten, wenn wir ganz unter uns sind.</p>
+</section>
+<section class="wrap section">
+<p class="eyebrow">§ 1 · Leistungsumfang</p><h2>Eine Frage der Auslegung.</h2>
+<p class="section-copy">Die nachstehenden Positionen bilden den Gegenstand unseres exklusiven Verhandlungsmandats. Die konkrete Ausgestaltung bleibt der beiderseitigen Verständigung vorbehalten.</p>
+<div class="cards">
+<article class="card"><p class="number">01 · Auftakt</p><h3>Intellektuelles Vorspiel</h3><p>Geistige Reibung auf höchstem Niveau. Lassen Sie Ihre Argumente langsam zur Entfaltung kommen. Für einen sorgfältigen Spannungsaufbau darf man sich hier gerne etwas Zeit nehmen.</p></article>
+<article class="card"><p class="number">02 · Anhörung</p><h3>Persönliche Befragung</h3><p>Sie erhalten umfassend Gelegenheit, Ihre bevorzugte Position darzulegen. Bei besonders delikaten Rückfragen verspreche ich, aufmerksam zu bleiben und gegebenenfalls näher nachzuhaken.</p></article>
+<article class="card"><p class="number">03 · Auslegung</p><h3>Erweiterte Interpretation</h3><p>Was zwischen den Zeilen steht, verdient mitunter die eingehendste Prüfung. Wie weit Ihre Auslegung reicht, würde ich nur zu gerne persönlich erfahren.</p></article>
+<article class="card"><p class="number">04 · Verhandlung</p><h3>Mündliche Verhandlung</h3><p>Eine diskrete Begegnung mit Raum für überzeugende Argumente und erfreuliche Annäherung. Ihre Zunge hat einen ausgezeichneten Ruf. Ob sie auch unter vier Augen so überzeugend ist, bleibt einer einvernehmlichen Prüfung vorbehalten.</p></article>
+<article class="card"><p class="number">05 · Begegnung</p><h3>Exklusive Zweisamkeit</h3><p>Ein ungestörter Rahmen für eine höchstpersönliche Erörterung. Der gebotene Abstand darf bei gegenseitigem Wunsch auf ein erfreuliches Minimum sinken.</p></article>
+<article class="card"><p class="number">06 · Einigung</p><h3>Außergerichtlicher Vergleich</h3><p>Eine einvernehmliche Lösung mit ausgesprochen angenehmen Aussichten. Sollte die Verhandlung ihren Höhepunkt erreichen, wäre eine diskrete Würdigung des Ergebnisses durchaus angemessen.</p></article>
+</div></section>
+<section class="wrap section"><p class="eyebrow">§ 2 · Besondere Vereinbarungen</p><h2>Die diskreten Details.</h2>
+<div class="terms">
+<article><h3>Vertraulichkeit</h3><p>Was zwischen uns verhandelt wird, bleibt in diesem Kreis. Diskretion gehört zum guten Ton.</p></article>
+<article><h3>Einvernehmlichkeit</h3><p>Jede Annäherung setzt gegenseitiges Einverständnis voraus. Beide Seiten können jederzeit innehalten.</p></article>
+<article><h3>Erfüllungsort</h3><p>Nach persönlicher Absprache. Eine gewisse räumliche Nähe wird ausdrücklich begrüßt. Über die genaue Lage und etwaige Vorzüge einzelner Positionen können wir uns persönlich verständigen.</p></article>
+<article><h3>Nebenabreden</h3><p>Weitere Leistungen bedürfen einer gesonderten Vereinbarung. Was Sie darüber hinaus gerne anbieten möchten, höre ich mir mit besonderem Interesse an.</p></article>
+</div></section>
+<section class="scope" id="angebot"><div class="wrap section"><div class="offer-grid">
+<div><p class="eyebrow">§ 3 · Annahme des Angebots</p><h2>Herr Rechtsanwalt, Sie sind eingeladen.</h2><p class="section-copy">Sollten Sie Bedenken hinsichtlich der praktischen Durchführung haben, stehe ich Ihnen für eine diskrete persönliche Erörterung zur Verfügung. Ihre Zustimmung und Ihre Wünsche werden mit größtem Interesse entgegengenommen.</p></div>
+<aside class="summary"><p class="eyebrow">First Charge</p><div class="price">3.333 €</div><p>Gesamtpreis · einmalige Initialvergütung</p><p style="margin-top:1rem">Drei für die Spannung, drei für die Versuchung und drei für das Vergnügen, Ihnen die Kontrolle ein wenig zu überlassen. Selbstverständlich jederzeit einvernehmlich.</p><button class="button" id="accept">Unverbindlich ansehen ↗</button><p class="fineprint" style="margin-top:.8rem">Unverbindliche Vorschau · Kein echter Vertrag.</p></aside>
+</div></div></section>
+<section class="wrap section"><p class="eyebrow">Abschließende Bemerkung</p>
+<p class="final-quote">„Ich bin bereit, Ihnen entgegenzu<strong>kommen</strong>.“</p>
+<p class="section-copy">Wie weit, würde ich allerdings gerne persönlich mit Ihnen aushandeln. Für eine eingehende mündliche Erörterung bin ich ausgesprochen empfänglich.</p>
+<div class="tax"><p class="fineprint"><strong>§ 4 · Abrechnung</strong><br>Reverse Charge gemäß § 13b UStG, soweit die gesetzlichen Voraussetzungen erfüllt sind. Die umsatzsteuerliche Abwicklung erfolgt über Datasys.</p></div>
+</section>
+</main>
+<footer class="wrap footer"><span>CM Marketing · Persönlicher Angebotsentwurf</span><a href="/rechtliches.html">Impressum &amp; Datenschutz</a></footer>
+<dialog id="dialog"><h2>Zur persönlichen Verhandlung</h2><p>Herr Rechtsanwalt, Ihre Aufmerksamkeit wurde mit größtem Interesse vermerkt. Die weitere Abstimmung erfolgt persönlich und im gegenseitigen Einvernehmen.</p><p><strong>First Charge · 3.333 €</strong></p><p class="fineprint">Dies ist eine humorvolle Vorschau. Es entsteht kein Vertrag, keine Zahlung wird ausgelöst und keine Nachricht versendet.</p><form method="dialog"><button class="button">Schließen</button></form></dialog>
+<script>document.getElementById('accept').addEventListener('click',()=>document.getElementById('dialog').showModal());</script>
+</body></html>
