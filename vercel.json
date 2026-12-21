@@ -39,10 +39,6 @@
     {
       "source": "/princess",
       "destination": "/princess/index.html"
-    },
-    {
-      "source": "/anwaltsgeschichten",
-      "destination": "/anwaltsgeschichten/index.html"
     }
   ]
 }
