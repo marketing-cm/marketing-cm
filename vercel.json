@@ -5,6 +5,14 @@
   "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/insole",
+      "destination": "/insole/index.html"
+    },
+    {
+      "source": "/insole/entwurf",
+      "destination": "/insole/entwurf.html"
+    },
+    {
       "source": "/onboarding",
       "destination": "/webdesign/index.html"
     },
