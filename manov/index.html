@@ -155,18 +155,23 @@ h1,h2,h3,.serif,.signature,.trustgrid strong,.product-meta strong{font-family:va
   .eyebrow{font-size:24px}
   .logo-caption{font-size:20px}
 }
-/* Logo x2 – dominant centered MANOV signet */
-.logo{width:270px;height:122px;gap:8px}
-.logo img{width:100%;height:100%;max-height:none}
-.top,.topin{min-height:220px}
+/* Header: MANOV + CM sichtbar in der bisherigen Allura-Schreibschrift; Signet 10% kleiner */
+.logo{width:auto;height:auto;display:flex;align-items:center;justify-content:center;gap:18px}
+.logo img{display:block;width:108px;height:98px;max-height:none;object-fit:contain;object-position:center}
+.logo-type{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:.82}
+.logo-manov{font-family:'Allura',cursive;font-size:58px;font-weight:400;letter-spacing:.01em;color:#876d57}
+.logo-cm{font-family:'Allura',cursive;font-size:40px;font-weight:400;letter-spacing:.015em;color:#a7834b;margin-left:5px}
+.top,.topin{min-height:160px}
 @media(max-width:560px){
-  .top,.topin{min-height:200px;height:auto}
-  .logo{width:270px;height:122px;max-width:calc(100vw - 42px)}
-  .logo img{width:100%;height:100%;max-height:none}
+  .top,.topin{min-height:136px;height:auto}
+  .logo{gap:10px;max-width:calc(100vw - 34px)}
+  .logo img{width:78px;height:76px}
+  .logo-manov{font-size:44px}
+  .logo-cm{font-size:31px}
 }</style>
 </head>
 <body>
-<header class="top"><div class="wrap topin"><a class="logo" href="#start"><img src="./IMG_4821.png" alt="MANOV Signet"><span class="logo-caption">Web Konzept Manov - cm Marketing</span></a><nav class="nav"><a href="#ringe">Ringe</a><a href="#ringfinder">Ringfinder</a><a href="#konfigurator">Konfigurator</a><a href="#leistungen">Leistungen</a></nav></div></header>
+<header class="top"><div class="wrap topin"><a class="logo" href="#start"><img src="./IMG_4821.png" alt="MANOV Signet"><span class="logo-type"><span class="logo-manov">MANOV</span><span class="logo-cm">CM Marketing</span></span></a><nav class="nav"><a href="#ringe">Ringe</a><a href="#ringfinder">Ringfinder</a><a href="#konfigurator">Konfigurator</a><a href="#leistungen">Leistungen</a></nav></div></header>
 <main id="start">
 <section class="hero hero-video" aria-label="MANOV Schmuckvideo"><div class="hero-video-bg"><video autoplay muted loop playsinline preload="auto" aria-label="MANOV Schmuckvideo"><source src="./Shoes_on_display_cc1c4011_Seedance_25.mp4" type="video/mp4"></video></div></section>
 <div class="trustline"><div class="wrap trustgrid"><div><strong>35+ Jahre</strong><span>Erfahrung & Handwerk</span></div><div><strong>Lab-Grown</strong><span>Diamanten mit Zertifikat</span></div><div><strong>Wien · Kohlmarkt</strong><span>Persönliche Beratung</span></div></div></div>
