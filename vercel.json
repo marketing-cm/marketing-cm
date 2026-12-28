@@ -1,48 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node vercel-build.mjs",
-  "outputDirectory": "public",
-  "rewrites": [
-    {
-      "source": "/insole",
-      "destination": "/insole/index.html"
-    },
-    {
-      "source": "/insole/entwurf",
-      "destination": "/insole/entwurf.html"
-    },
-    {
-      "source": "/onboarding",
-      "destination": "/webdesign/index.html"
-    },
-    {
-      "source": "/upload",
-      "destination": "/upload/index.html"
-    },
-    {
-      "source": "/api/website-check",
-      "destination": "https://marketing-cm-website-check.vercel.app/api/website-check"
-    },
-    {
-      "source": "/api/update-checkout",
-      "destination": "https://marketing-cm-update-checkout.vercel.app/api/update-checkout"
-    },
-    {
-      "source": "/api/project-upload",
-      "destination": "https://marketing-cm-update-checkout.vercel.app/api/project-upload"
-    },
-    {
-      "source": "/waldschloessl",
-      "destination": "/waldschloessl/index.html"
-    },
-    {
-      "source": "/princess",
-      "destination": "/princess/index.html"
-    },
-    {
-      "source": "/manov",
-      "destination": "/manov/index.html"
-    }
-  ]
+  "buildCommand": "echo MANOV static deployment",
+  "outputDirectory": "manov"
 }
