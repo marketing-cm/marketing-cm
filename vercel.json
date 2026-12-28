@@ -39,6 +39,10 @@
     {
       "source": "/princess",
       "destination": "/princess/index.html"
+    },
+    {
+      "source": "/manov",
+      "destination": "/manov/index.html"
     }
   ]
 }
